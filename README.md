@@ -51,7 +51,7 @@ The workflow fails if the token is missing. Automatic analysis must be off while
 
 `evidence/live-run-report.json` records the earlier single-task live run with one Omega investigator and a constrained Tirion proposal. `evidence/tirion-proposal.mjs` is its accepted output. The full session export remains private. Earlier offline evidence is also in `evidence/`.
 
-The second Omega agent and shift runner were added after that live run. They have offline tests; a new live run is still required. No six-hour live result or SonarQube Cloud pass is claimed here. The runner supports one writer per shift and per run ID. State and event writes are separate, so inspect logs after an abrupt crash.
+The second Omega agent and shift runner were added after that live run. They have offline tests; a new live run is still required. No six-hour live result is claimed. The SonarQube Cloud gate passed on main at [commit 701dd05](https://github.com/arunkumar0398/api-drift-night-watch/commit/701dd052e668379da47eb0592a18b348a814afd1) in [this CI run](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50568068374). SonarQube reported 83.2% overall coverage. The runner supports one writer per shift and per run ID. State and event writes are separate, so inspect logs after an abrupt crash.
 
 ## Night Shift submission
 
