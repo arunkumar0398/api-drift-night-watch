@@ -1,0 +1,22 @@
+name: Export night shift evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/night-shift-export.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: night-shift-live-evidence
+          run-id: '50587609223'
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Print validated evidence
+        run: |
+          node -e 'const e=require("./evidence/shift.json"); if(e.state.status!=="complete" || e.state.activeMs<21600000 || e.cycles.length!==e.state.completed) process.exit(1); console.log("NIGHT_SHIFT_EVIDENCE_JSON="+JSON.stringify(e))'
