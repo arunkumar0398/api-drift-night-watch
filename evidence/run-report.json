@@ -1,0 +1,83 @@
+{
+  "id": "evidence-001",
+  "repair": "baseline",
+  "phase": "complete",
+  "evidence": {
+    "status": 200,
+    "body": {
+      "id": "123",
+      "total_amount": "249.50",
+      "currency": "INR"
+    },
+    "issues": [
+      "Expected finite numeric totalAmount",
+      "Expected totalAmount 249.5"
+    ],
+    "hash": "9741426d1131b6946d03de0ee6e8ad22b7e0eaf4778054a1217abbc52b5e2aa5"
+  },
+  "verification": {
+    "status": 200,
+    "body": {
+      "id": "123",
+      "totalAmount": 249.5,
+      "currency": "INR"
+    },
+    "issues": [],
+    "hash": "bb3ded7659529af52308ab661a11f625837895f5b12db637f3c8c630d1c1a965"
+  },
+  "events": [
+    {
+      "at": "2026-12-18T13:25:04.697Z",
+      "event": "created",
+      "id": "evidence-001",
+      "repair": "baseline",
+      "provider": "omega-scripted"
+    },
+    {
+      "at": "2026-12-18T13:25:05.215Z",
+      "event": "investigated",
+      "id": "evidence-001",
+      "issues": [
+        "Expected finite numeric totalAmount",
+        "Expected totalAmount 249.5"
+      ]
+    },
+    {
+      "at": "2026-12-18T13:25:05.223Z",
+      "event": "checkpoint",
+      "id": "evidence-001",
+      "phase": "investigated"
+    },
+    {
+      "at": "2026-12-18T13:25:07.649Z",
+      "event": "repair_attempted",
+      "id": "evidence-001",
+      "repair": "baseline"
+    },
+    {
+      "at": "2026-12-18T13:25:07.654Z",
+      "event": "checkpoint",
+      "id": "evidence-001",
+      "phase": "repaired"
+    },
+    {
+      "at": "2026-12-18T13:25:07.687Z",
+      "event": "verified",
+      "id": "evidence-001",
+      "issues": []
+    },
+    {
+      "at": "2026-12-18T13:25:07.693Z",
+      "event": "checkpoint",
+      "id": "evidence-001",
+      "phase": "verified"
+    },
+    {
+      "at": "2026-12-18T13:25:07.701Z",
+      "event": "checkpoint",
+      "id": "evidence-001",
+      "phase": "complete"
+    }
+  ],
+  "qualification": "Local checkpoint only; no six-hour run or SonarQube result"
+}

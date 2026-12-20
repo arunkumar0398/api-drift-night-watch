@@ -1,0 +1,11 @@
+node_modules/
+runs/
+.omega/
+.env
+*.tmp
+coverage/
+.scannerwork/
+
+local-logs/
+
+.nightshift-private/

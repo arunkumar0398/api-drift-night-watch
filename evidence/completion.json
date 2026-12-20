@@ -1,0 +1,28 @@
+{
+  "id": "evidence-001",
+  "repair": "baseline",
+  "phase": "complete",
+  "evidence": {
+    "status": 200,
+    "body": {
+      "id": "123",
+      "total_amount": "249.50",
+      "currency": "INR"
+    },
+    "issues": [
+      "Expected finite numeric totalAmount",
+      "Expected totalAmount 249.5"
+    ],
+    "hash": "9741426d1131b6946d03de0ee6e8ad22b7e0eaf4778054a1217abbc52b5e2aa5"
+  },
+  "verification": {
+    "status": 200,
+    "body": {
+      "id": "123",
+      "totalAmount": 249.5,
+      "currency": "INR"
+    },
+    "issues": [],
+    "hash": "bb3ded7659529af52308ab661a11f625837895f5b12db637f3c8c630d1c1a965"
+  }
+}

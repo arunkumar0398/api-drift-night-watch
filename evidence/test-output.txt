@@ -1,0 +1,36 @@
+✔ contract rejects renamed, mistyped, missing and incorrect responses (4.316091ms)
+✔ resume in a new process completes once and preserves evidence (5099.487471ms)
+✔ baseline refuses unknown source and is idempotent after repair (33.405209ms)
+✔ rejects invalid IDs and changing repair mode (56.061783ms)
+✔ verification detects changes after the repair checkpoint (78.312717ms)
+✔ a killed worker resumes from its durable investigation checkpoint (4178.099901ms)
+✔ offline shift records cycles and elapsed time without claiming live qualification (63.734545ms)
+✔ paused shifts resume without counting downtime and reject changed settings (32.82654ms)
+✔ failed cycle retains pending ID and concurrent writers are refused (15.767601ms)
+✔ verifier rejects unknown providers (2.109684ms)
+✔ accepts a restricted Tirion proposal, including fenced code (2.728028ms)
+✔ rejects executable additions and incorrect values (0.727865ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15725.717756
+ℹ start of coverage report
+ℹ -----------------------------------------------------------------
+ℹ file             | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------
+ℹ src              |        |          |         | 
+ℹ  contract.mjs    | 100.00 |   100.00 |  100.00 | 
+ℹ  investigate.mjs |  76.32 |    66.67 |  100.00 | 22-30
+ℹ  night-shift.mjs | 100.00 |    71.43 |   83.33 | 
+ℹ  probe.mjs       | 100.00 |    88.89 |  100.00 | 
+ℹ  repair.mjs      |  46.30 |   100.00 |   66.67 | 26-54
+ℹ  verify.mjs      |  81.08 |    60.00 |  100.00 | 22-28
+ℹ  workflow.mjs    |  96.81 |    74.42 |  100.00 | 54-56
+ℹ -----------------------------------------------------------------
+ℹ all files        |  86.32 |    78.46 |   92.00 | 
+ℹ -----------------------------------------------------------------
+ℹ end of coverage report

@@ -1,0 +1,106 @@
+{
+  "checkpoint": 2,
+  "state": {
+    "id": "live-qwen3-001",
+    "repair": "tirion",
+    "investigator": "local",
+    "phase": "complete",
+    "evidence": {
+      "status": 200,
+      "body": {
+        "id": "123",
+        "total_amount": "249.50",
+        "currency": "INR"
+      },
+      "issues": [
+        "Expected finite numeric totalAmount",
+        "Expected totalAmount 249.5"
+      ],
+      "hash": "9741426d1131b6946d03de0ee6e8ad22b7e0eaf4778054a1217abbc52b5e2aa5"
+    },
+    "verification": {
+      "status": 200,
+      "body": {
+        "id": "123",
+        "totalAmount": 249.5,
+        "currency": "INR"
+      },
+      "issues": [],
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-18T17:14:13.669Z",
+      "event": "created",
+      "id": "live-qwen3-001",
+      "repair": "tirion",
+      "provider": "omega-local"
+    },
+    {
+      "at": "2026-12-18T17:17:47.272Z",
+      "event": "investigated",
+      "id": "live-qwen3-001",
+      "issues": [
+        "Expected finite numeric totalAmount",
+        "Expected totalAmount 249.5"
+      ]
+    },
+    {
+      "at": "2026-12-18T17:17:47.276Z",
+      "event": "checkpoint",
+      "id": "live-qwen3-001",
+      "phase": "investigated"
+    },
+    {
+      "at": "2026-12-18T17:27:47.377Z",
+      "event": "failure",
+      "id": "live-qwen3-001",
+      "message": "Tirion timed out after 600 seconds during the first repair attempt."
+    },
+    {
+      "at": "2026-12-18T17:32:36.544Z",
+      "event": "repair_attempted",
+      "id": "live-qwen3-001",
+      "repair": "tirion"
+    },
+    {
+      "at": "2026-12-18T17:32:36.551Z",
+      "event": "checkpoint",
+      "id": "live-qwen3-001",
+      "phase": "repaired"
+    },
+    {
+      "at": "2026-12-18T17:32:36.757Z",
+      "event": "verified",
+      "id": "live-qwen3-001",
+      "issues": []
+    },
+    {
+      "at": "2026-12-18T17:32:36.771Z",
+      "event": "checkpoint",
+      "id": "live-qwen3-001",
+      "phase": "verified"
+    },
+    {
+      "at": "2026-12-18T17:32:36.789Z",
+      "event": "checkpoint",
+      "id": "live-qwen3-001",
+      "phase": "complete"
+    }
+  ],
+  "environment": {
+    "node": "24.24.0",
+    "omega": "1.5.0",
+    "tirion": "0.5.0.983",
+    "inference": "llama.cpp b13465",
+    "model": "Qwen3-4B-Instruct-2507 Q4_K_M (bartowski GGUF)",
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e"
+  },
+  "limitations": [
+    "Local single-task run, not six hours",
+    "Tirion generated a tightly specified code proposal",
+    "SonarQube Cloud not run",
+    "No public repository or submission"
+  ]
+}

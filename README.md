@@ -1,0 +1,67 @@
+# API Drift Night Watch
+
+An overnight API contract regression worker for a small order service. An Omega investigator probes the API, Tirion proposes a restricted repair, and a separate Omega verifier checks the HTTP response. The worker saves checkpoints and produces a morning report.
+
+## Quick start
+
+Requires Node.js 22.18 or newer.
+
+```sh
+npm ci
+npm test
+npm run demo -- demo-001 investigated
+npm run demo -- demo-001
+npm run report -- demo-001
+```
+
+The default demo uses Omega's scripted test provider and a deterministic baseline repair. Reusing an ID resumes the checkpoint. Tests kill a worker at a saved boundary and restart it.
+
+## Local live run
+
+Install Tirion and llama.cpp separately. Supply absolute paths to the executables and a tool-capable GGUF model. The earlier single-task run used [Qwen3-4B-Instruct-2507 Q4_K_M](https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF), SHA-256 `2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e`. Verify the model checksum before use.
+
+```sh
+export LLAMA_SERVER=/absolute/path/to/llama-server
+export MODEL_FILE=/absolute/path/to/model.gguf
+export TIRION_BIN=/absolute/path/to/tirion
+bash scripts/run-local-live.sh live-001
+```
+
+The model binds to loopback port 8081. CPU inference may take many minutes. Tirion receives a tightly specified proposal request with tools disabled. A fixture-specific validator rejects any unexpected source shape. This is a narrow demonstration and does not support arbitrary repairs.
+
+## Unattended shift
+
+```sh
+bash scripts/run-night-shift-live.sh night-shift
+```
+
+This starts the local model and runs fresh, verified cycles at intervals for at least six hours of measured process time. Each cycle uses two Omega agents and Tirion. The shift writes `runs/shifts/night-shift/state.json` and `events.jsonl`. Individual runs retain their checkpoints and logs under `runs/`. Stop with Ctrl+C and rerun the same command to resume. Downtime is excluded. A failed cycle stops the shift and retains the pending ID for inspection and retry.
+
+After an unclean kill, inspect the process and remove `runs/shifts/night-shift/writer.lock` only after confirming no writer is running. Keep local logs, model files and `.nightshift-private/` private. A completed shift is only a candidate for the event evidence requirement. Review timestamps and logs, and retain the actual live evidence.
+
+## Quality gate
+
+The GitHub Actions workflow runs tests, collects LCOV coverage, and waits for the SonarQube Cloud quality gate. Import this repository into SonarQube Cloud during the hackathon, then set these GitHub repository settings.
+
+- Secret `SONAR_TOKEN` with analysis permission
+- Variables `SONAR_PROJECT_KEY` and `SONAR_ORGANIZATION` from the imported project
+
+The workflow fails if configuration is missing. Confirm a passing gate for the main-branch commit in SonarQube Cloud. Do not weaken the event gate.
+
+## Evidence and limitations
+
+`evidence/live-run-report.json` records the earlier single-task live run with one Omega investigator and a constrained Tirion proposal. `evidence/tirion-proposal.mjs` is its accepted output. The full session export remains private. Earlier offline evidence is also in `evidence/`.
+
+The second Omega agent and shift runner were added after that live run. They have offline tests; a new live run is still required. No six-hour live result or SonarQube Cloud pass is claimed here. The runner supports one writer per shift and per run ID. State and event writes are separate, so inspect logs after an abrupt crash.
+
+## Night Shift submission
+
+The [event rules](https://www.wemakedevs.org/hackathons/nightshift/rules) require a public licensed repository, Tirion and Omega usage, a passing main-branch SonarQube Cloud gate, a genuine six-hour unattended log, a demo of at most three minutes showing the stop and restart, and feedback. The deadline is December 23, 2026, 11:59 PM IST. This repository has not been submitted.
+
+## References
+
+- [Omega local models](https://docs.futureagi.com/docs/omega/how-to/models/use-a-local-model)
+- [Tirion local models](https://www.tirioncode.com/reference/models/local-and-offline/)
+- [SonarQube Cloud GitHub integration](https://docs.sonarsource.com/sonarqube-cloud/discovering-sonarcloud/integration-with-devops-platforms/github)
+
+MIT license.
