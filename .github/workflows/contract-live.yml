@@ -1,0 +1,23 @@
+name: Live contract adapter
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/contract-live-request.txt']
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: bash scripts/setup-hosted-tools.sh
+      - name: Verify live plan with unseen values
+        run: |
+          bash scripts/run-contract-live.sh > contract-result.json
+          node -e 'const r=require("./contract-result.json"); if(r.mode!=="tirion-live" || r.checks.length!==3) process.exit(1); console.log("CONTRACT_EVIDENCE="+JSON.stringify(r))'

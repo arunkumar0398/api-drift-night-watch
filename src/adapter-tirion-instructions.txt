@@ -1,0 +1,1 @@
+Return only a JSON transformation plan. Do not call tools or modify files.
