@@ -3,12 +3,12 @@ import { fileURLToPath } from 'node:url';
 import { applyAdapterPlan } from './contract-adapter.mjs';
 
 export async function proposeAdapterPlan(response, schema, policy, executable = process.env.TIRION_BIN || 'tirion') {
-  const prompt = 'Propose a minimal JSON transformation plan for the response. Return JSON only. ' +
-    'Use this JSON format: {"unwrap":"envelopeName","rename":{"oldName":"newName"},' +
-    '"number":["fieldName"],"defaults":["fieldName"]}. Omit unused keys. ' +
-    'number and defaults must be arrays of strings. After unwrapping and renaming, list each numeric schema field whose observed value is a string in number. ' +
-    'Use only operations permitted by the policy. ' +
-    'Preserve all other fields. Schema: ' + JSON.stringify(schema) + ' Policy: ' + JSON.stringify(policy) +
+  const prompt = 'Return a JSON transformation plan for the actual observed response. ' +
+    'Use optional keys unwrap (string), rename (object mapping source keys to destination keys), ' +
+    'number (array of field names to convert), defaults (array of missing fields with approved defaults). ' +
+    'Omit every operation that is unnecessary. Use actual field names from the input. ' +
+    'After unwrapping and renaming, convert numeric fields that contain strings. ' +
+    'Preserve unrelated fields. Schema: ' + JSON.stringify(schema) + ' Policy: ' + JSON.stringify(policy) +
     ' Observed response: ' + JSON.stringify(response);
   let feedback = '';
   for (let attempt = 0; attempt < 2; attempt++) {
