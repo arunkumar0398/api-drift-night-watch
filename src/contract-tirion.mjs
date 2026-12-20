@@ -6,7 +6,8 @@ export async function proposeAdapterPlan(response, schema, policy, executable = 
   const prompt = 'Propose a minimal JSON transformation plan for the response. Return JSON only. ' +
     'Use this JSON format: {"unwrap":"envelopeName","rename":{"oldName":"newName"},' +
     '"number":["fieldName"],"defaults":["fieldName"]}. Omit unused keys. ' +
-    'number and defaults must be arrays of strings. Use only operations permitted by the policy. ' +
+    'number and defaults must be arrays of strings. After unwrapping and renaming, list each numeric schema field whose observed value is a string in number. ' +
+    'Use only operations permitted by the policy. ' +
     'Preserve all other fields. Schema: ' + JSON.stringify(schema) + ' Policy: ' + JSON.stringify(policy) +
     ' Observed response: ' + JSON.stringify(response);
   let feedback = '';
@@ -27,7 +28,8 @@ export async function proposeAdapterPlan(response, schema, policy, executable = 
       applyAdapterPlan(response, schema, policy, plan);
       return plan;
     } catch (error) {
-      feedback = ' The previous plan failed validation: ' + error.message + '. Return the specified JSON format.';
+      console.error('Rejected synthetic plan:', output.slice(0, 1000), error.message);
+      feedback = ' Previous plan: ' + output.slice(0, 1000) + ' failed validation: ' + error.message + '. Correct the plan.';
     }
   }
   throw new Error('Tirion plan rejected after retry' + feedback);
