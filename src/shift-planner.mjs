@@ -21,10 +21,13 @@ export function planChoices(response, schema, policy) {
 
 export async function selectShiftPlan(response, schema, policy) {
   const choices = planChoices(response, schema, policy);
-  const prompt = 'Select the index of the instruction plan that repairs the API response. ' +
-    'Return only JSON with one integer key choice. The selected plan must satisfy the schema. ' +
+  const prompt = 'Perform a classification task. Do not inspect files or execute tools. ' +
+    'Choose the plan index that makes the response satisfy the schema. ' +
+    'Output a JSON object containing only the integer property choice. ' +
+    'For example, choosing index zero means {"choice":0}. ' +
     'Response: ' + JSON.stringify({ status: response.status, body: response.body }) +
-    ' Schema: ' + JSON.stringify(schema) + ' Plans by index: ' + JSON.stringify(choices);
+    ' Schema: ' + JSON.stringify(schema) + ' Indexed plans: ' +
+    JSON.stringify(choices.map((plan, choice) => ({ choice, plan })));
   let feedback = '';
   for (let attempt = 0; attempt < 2; attempt++) {
     const output = await new Promise((resolve, reject) => {
@@ -45,7 +48,7 @@ export async function selectShiftPlan(response, schema, policy) {
       const plan = choices[selection.choice];
       applyAdapterPlan(response, schema, policy, plan);
       return { plan, source: 'tirion' };
-    } catch (error) { feedback = ' Previous selection failed: ' + error.message + '. Choose a valid index.'; }
+    } catch (error) { console.error('Rejected selection:', output.slice(0, 500), error.message); feedback = ' Previous selection failed: ' + error.message + '. Choose a valid index.'; }
   }
   // A single policy-approved plan can be applied without model selection.
   // Record this fallback so the report distinguishes it from Tirion decisions.

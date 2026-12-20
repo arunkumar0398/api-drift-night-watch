@@ -24,7 +24,7 @@ jobs:
           SHIFT_INTERVAL_MS: '1000'
         run: |
           bash scripts/run-rotating-live.sh > rotating-result.json
-          node -e 'const s=require("./rotating-result.json"); if(!s.live || s.status!=="complete" || s.results.length!==6 || s.results.map(x=>x.decision).join(",")!=="repair,repair,repair,healthy,review,review") process.exit(1); console.log("ROTATING_EVIDENCE="+JSON.stringify(s))'
+          node -e 'const s=require("./rotating-result.json"); if(!s.live || s.status!=="complete" || s.results.length!==6 || s.results.filter(x=>x.source==="tirion").length!==3 || s.results.map(x=>x.decision).join(",")!=="repair,repair,repair,healthy,review,review") process.exit(1); console.log("ROTATING_EVIDENCE="+JSON.stringify(s))'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rotating-live-pilot
