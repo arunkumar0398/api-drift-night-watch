@@ -26,7 +26,9 @@ test('duration mode accounts for processing and bounded waiting and checks resum
   const root = await mkdtemp(join(tmpdir(), 'rotation-duration-'));
   try {
     const options = { root, id: 'duration', durationMs: 40, intervalMs: 100,
-      observe: probeCase, propose: async () => ({ rename: { amount: 'total' } }) };
+      observe: probeCase, propose: async before => before.body.amount !== undefined
+        ? { rename: { amount: 'total' } } : before.body.price !== undefined
+          ? { number: ['price'] } : { unwrap: 'data' } };
     const state = await runRotatingShift(options);
     assert.equal(state.status, 'complete');
     assert.ok(state.processingMs + state.waitingMs >= 40);
