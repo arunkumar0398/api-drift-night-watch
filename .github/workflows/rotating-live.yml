@@ -1,0 +1,32 @@
+name: Live rotating shift pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/rotating-request.txt']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: bash scripts/setup-hosted-tools.sh
+      - name: Verify rotating live pilot
+        env:
+          SHIFT_ID: hosted-pilot
+          SHIFT_CYCLES: '6'
+          SHIFT_INTERVAL_MS: '1000'
+        run: |
+          bash scripts/run-rotating-live.sh > rotating-result.json
+          node -e 'const s=require("./rotating-result.json"); if(!s.live || s.status!=="complete" || s.results.length!==6 || s.results.map(x=>x.decision).join(",")!=="repair,repair,repair,healthy,review,review") process.exit(1); console.log("ROTATING_EVIDENCE="+JSON.stringify(s))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rotating-live-pilot
+          path: rotating-result.json
+          retention-days: 30
