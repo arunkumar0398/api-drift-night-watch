@@ -59,6 +59,12 @@ export async function proposeWithTirion(before) {
     let candidate;
     try { candidate = JSON.parse(output.trim().replace(/^\x60\x60\x60(?:json)?\s*/, '').replace(/\s*\x60\x60\x60$/, '')); }
     catch { feedback = ' Previous response was invalid JSON. Return the JSON object only.'; continue; }
+    // Transport status is controlled by the declared contract. Accept an unchanged
+    // upstream success status only when it has an explicitly approved mapping.
+    if (candidate && candidate.status === before.status &&
+        contract.retryableSuccessStatuses.includes(before.status)) {
+      candidate = { ...candidate, status: contract.status };
+    }
     if (isDeepStrictEqual(candidate, expected)) return candidate;
     console.error('Rejected proposal for synthetic response', JSON.stringify(candidate).slice(0, 1000));
     feedback = ' Previous response failed validation. Use the declared canonical fields and preserve the observed values.';
