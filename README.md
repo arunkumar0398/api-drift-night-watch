@@ -41,12 +41,11 @@ After an unclean kill, inspect the process and remove `runs/shifts/night-shift/w
 
 ## Quality gate
 
-The GitHub Actions workflow runs tests, collects LCOV coverage, and waits for the SonarQube Cloud quality gate. Import this repository into SonarQube Cloud during the hackathon, then set these GitHub repository settings.
+The GitHub Actions workflow runs tests, collects LCOV coverage, and waits for the SonarQube Cloud quality gate. The repository is linked to the [SonarQube Cloud project](https://sonarcloud.io/project/overview?id=arunkumar0398_api-drift-night-watch). CI analysis uses the default Sonar way gate and requires this GitHub repository secret.
 
 - Secret `SONAR_TOKEN` with analysis permission
-- Variables `SONAR_PROJECT_KEY` and `SONAR_ORGANIZATION` from the imported project
 
-The workflow fails if configuration is missing. Confirm a passing gate for the main-branch commit in SonarQube Cloud. Do not weaken the event gate.
+The workflow fails if the token is missing. Automatic analysis must be off while CI-based analysis runs. Confirm the gate for the main-branch commit in SonarQube Cloud. Do not weaken the event gate.
 
 ## Evidence and limitations
 

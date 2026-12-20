@@ -14,13 +14,8 @@ export async function baselineRepair(file) {
   await rename(file + '.tmp', file);
 }
 
-// Accept only this fixture's simple, side-effect-free module shape.
-export function validateProposal(text) {
-  const code = text.trim().replace(/^\x60\x60\x60(?:javascript|js|mjs)?\s*\n/, '').replace(/\n\x60\x60\x60$/, '').trim();
-  const pattern = /^export\s+function\s+getOrder\s*\(\s*id\s*\)\s*\{\s*if\s*\(\s*id\s*!==\s*(['"])123\1\s*\)\s*(?:\{\s*)?return\s+null\s*;?\s*(?:\}\s*)?return\s*\{\s*id\s*,\s*totalAmount\s*:\s*249\.5\s*,\s*currency\s*:\s*(['"])INR\2\s*,?\s*\}\s*;?\s*\}\s*;?$/;
-  if (!pattern.test(code)) throw new Error('Tirion proposal rejected by the restricted fixture validator');
-  return code + '\n';
-}
+import { validateProposal } from './proposal-validator.mjs';
+export { validateProposal };
 
 export async function tirionRepair(file, evidence, executable = 'tirion') {
   const prompt = 'Return only a JavaScript ES module, without markdown or explanation. ' +
