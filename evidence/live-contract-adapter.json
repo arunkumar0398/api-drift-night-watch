@@ -1,0 +1,111 @@
+{
+  "mode": "tirion-live",
+  "schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "totalAmount",
+      "currency"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "totalAmount": {
+        "type": "number"
+      },
+      "currency": {
+        "type": "string"
+      }
+    }
+  },
+  "policy": {
+    "status": 200,
+    "aliases": {
+      "totalAmount": [
+        "total_amount"
+      ]
+    },
+    "envelopes": [
+      "data"
+    ]
+  },
+  "plan": {
+    "unwrap": "data",
+    "rename": {
+      "total_amount": "totalAmount"
+    },
+    "number": [
+      "totalAmount"
+    ],
+    "defaults": []
+  },
+  "checks": [
+    {
+      "input": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "A92",
+            "total_amount": "18.25",
+            "currency": "USD",
+            "note": "keep"
+          }
+        }
+      },
+      "output": {
+        "status": 200,
+        "body": {
+          "id": "A92",
+          "currency": "USD",
+          "note": "keep",
+          "totalAmount": 18.25
+        }
+      }
+    },
+    {
+      "input": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "Z11",
+            "total_amount": "0.75",
+            "currency": "EUR",
+            "note": "keep"
+          }
+        }
+      },
+      "output": {
+        "status": 200,
+        "body": {
+          "id": "Z11",
+          "currency": "EUR",
+          "note": "keep",
+          "totalAmount": 0.75
+        }
+      }
+    },
+    {
+      "input": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "K88",
+            "total_amount": "902.50",
+            "currency": "INR",
+            "note": "keep"
+          }
+        }
+      },
+      "output": {
+        "status": 200,
+        "body": {
+          "id": "K88",
+          "currency": "INR",
+          "note": "keep",
+          "totalAmount": 902.5
+        }
+      }
+    }
+  ]
+}

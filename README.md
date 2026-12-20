@@ -16,6 +16,17 @@ npm run report -- demo-001
 
 The default demo uses Omega's scripted test provider and a deterministic baseline repair. Reusing an ID resumes the checkpoint. Tests kill a worker at a saved boundary and restart it.
 
+## Schema-driven adapter prototype
+
+```sh
+node scripts/contract-adapter-demo.mjs
+node --test tests/contract-adapter.test.mjs
+```
+
+Tirion can propose a JSON transformation plan from a schema, policy and observed response. The adapter applies approved renames, envelope removal, numeric conversions and declared defaults. It preserves unrelated fields and rejects ambiguous operations. The [live result](evidence/live-contract-adapter.json) verifies one generated plan against three sets of values in the same response shape. [Hosted verification](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50634163223) passed.
+
+This prototype supports a limited flat-object JSON Schema subset. The earlier six-hour shift and worker recovery still use the original fixture and repair path. Integration of the schema adapter into the shift remains open.
+
 ## Morning report dashboard
 
 Generate the report from the committed evidence and open `dashboard/index.html` in a browser.
