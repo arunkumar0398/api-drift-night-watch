@@ -1,5 +1,5 @@
 // Tokenize a bounded subset of JavaScript and compare with accepted module shapes.
-const token = /\s+|[A-Za-z_$][\w$]*|\d+(?:\.\d+)?|'(?:123|INR)'|"(?:123|INR)"|!==|[{}(),:;]/gy;
+const token = /\s+|[A-Za-z_$][\w$]*|\d+(?:\.\d+)?|'(?:123|INR)'|"(?:123|INR)"|!==|[{}(),:;]/y;
 function tokenize(source) {
   const result = [];
   let position = 0;
