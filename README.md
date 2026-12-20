@@ -16,6 +16,16 @@ npm run report -- demo-001
 
 The default demo uses Omega's scripted test provider and a deterministic baseline repair. Reusing an ID resumes the checkpoint. Tests kill a worker at a saved boundary and restart it.
 
+## Rotating shift pilot
+
+```sh
+node scripts/rotating-shift.mjs
+```
+
+The runner rotates orders, products, users and payments responses. It uses Omega to probe and verify repairs, a schema adapter to apply approved transformations, and a bounded Tirion selection step. If Tirion selects an invalid plan twice, the runner can use a unique schema-valid policy choice and records the fallback.
+
+The [short live pilot](evidence/rotating-live-pilot.json) recorded 395169 ms of processing and 4999 ms of waiting. Three repairs passed, one response was healthy and two were queued for review. All three repairs used the deterministic fallback. The hosted pilot lasted about 400 seconds and does not establish a new six-hour result. [Hosted run](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50638054727).
+
 ## Schema-driven adapter prototype
 
 ```sh

@@ -1,0 +1,148 @@
+{
+  "id": "hosted-pilot",
+  "live": true,
+  "target": 6,
+  "intervalMs": 1000,
+  "status": "complete",
+  "results": [
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "deterministic-fallback",
+      "processingMs": 161667
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "deterministic-fallback",
+      "processingMs": 101328
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "deterministic-fallback",
+      "processingMs": 95366
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 11523
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 16115
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 9170
+    }
+  ],
+  "processingMs": 395169,
+  "waitingMs": 4999
+}
