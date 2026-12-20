@@ -23,7 +23,7 @@ build = "local"
 CONFIG
 chmod 600 "$home/.tirion/config/user-settings.toml"
 mkdir -p local-logs
-"$LLAMA_SERVER" -m "$MODEL_FILE" --host 127.0.0.1 --port 8081 --alias local-qwen --jinja -c 32768 -np 1 -t 4 > "local-logs/$id-server.log" 2>&1 &
+"$LLAMA_SERVER" -m "$MODEL_FILE" --host 127.0.0.1 --port 8081 --alias local-qwen --jinja -c 8192 -b 128 -ub 64 -np 1 -t 3 > "local-logs/$id-server.log" 2>&1 &
 server=$!
 trap 'kill "$server" 2>/dev/null || true' EXIT
 ready=false

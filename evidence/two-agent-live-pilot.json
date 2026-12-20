@@ -1,0 +1,74 @@
+{
+  "kind": "live-two-agent-pilot",
+  "baseCommit": "bf4c278af49280ecffe7db08a49435aa61277e64",
+  "runtime": {
+    "node": "v24.24.0",
+    "omega": "1.5.0",
+    "tirion": "0.5.0.983",
+    "llamaBuild": "13465",
+    "model": "Qwen3-4B-Instruct-2507 Q4_K_M",
+    "modelSha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "context": 8192
+  },
+  "state": "complete",
+  "investigator": "local",
+  "repair": "tirion",
+  "verification": {
+    "status": 200,
+    "body": {
+      "id": "123",
+      "totalAmount": 249.5,
+      "currency": "INR"
+    },
+    "issues": [],
+    "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+  },
+  "events": [
+    {
+      "at": "2026-12-20T02:27:02.689Z",
+      "event": "created"
+    },
+    {
+      "at": "2026-12-20T02:28:15.089Z",
+      "event": "investigated",
+      "issues": [
+        "Expected finite numeric totalAmount",
+        "Expected totalAmount 249.5"
+      ]
+    },
+    {
+      "at": "2026-12-20T02:28:15.098Z",
+      "event": "checkpoint",
+      "phase": "investigated"
+    },
+    {
+      "at": "2026-12-20T02:32:30.917Z",
+      "event": "repair_attempted"
+    },
+    {
+      "at": "2026-12-20T02:32:30.919Z",
+      "event": "checkpoint",
+      "phase": "repaired"
+    },
+    {
+      "at": "2026-12-20T02:33:40.838Z",
+      "event": "verified",
+      "agent": "omega-verifier",
+      "issues": []
+    },
+    {
+      "at": "2026-12-20T02:33:40.841Z",
+      "event": "checkpoint",
+      "phase": "verified"
+    },
+    {
+      "at": "2026-12-20T02:33:40.848Z",
+      "event": "checkpoint",
+      "phase": "complete"
+    }
+  ],
+  "limitations": [
+    "Single live pilot; six-hour shift is separate.",
+    "Tirion proposals are constrained to the order fixture."
+  ]
+}
