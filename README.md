@@ -27,6 +27,15 @@ This separate deterministic checkpoint probes real loopback HTTP responses for r
 
 The [offline results](evidence/multi-scenario-offline.json) cover five repairs and one escalation. This suite does not use Tirion or Omega. The existing live shift still uses the original order fixture and its evidence remains unchanged.
 
+## Scenario agents
+
+```sh
+npm ci
+node scripts/agent-scenarios.mjs
+```
+
+The default run uses Omega's scripted provider with deterministic migrations. The [live scenario workflow](.github/workflows/scenario-live.yml) runs local Omega investigators and verifiers and requests JSON proposals from Tirion. Proposals must match the declared migration before verification. Unsupported upstream errors are escalated. To run locally, configure the tools as below and use `bash scripts/run-scenarios-live.sh`.
+
 ## Local live run
 
 Install Tirion and llama.cpp separately. Supply absolute paths to the executables and a tool-capable GGUF model. The earlier single-task run used [Qwen3-4B-Instruct-2507 Q4_K_M](https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF), SHA-256 `2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e`. Verify the model checksum before use.

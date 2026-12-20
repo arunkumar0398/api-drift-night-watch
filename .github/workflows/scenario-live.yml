@@ -1,0 +1,30 @@
+name: Live scenario verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/scenario-live-request.txt']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: bash scripts/setup-hosted-tools.sh
+      - name: Run live agents and verify results
+        run: |
+          mkdir -p live-results
+          bash scripts/run-scenarios-live.sh > live-results/results.json
+          node -e 'const r=require("./live-results/results.json"); if(r.mode!=="live" || r.results.filter(x=>x.outcome==="verified").length!==5 || r.results.filter(x=>x.outcome==="review").length!==1) process.exit(1)'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-scenario-results
+          path: live-results/results.json
+          retention-days: 30
+          if-no-files-found: error
