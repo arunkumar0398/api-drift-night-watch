@@ -1,0 +1,31 @@
+name: Live worker recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/recovery-request.txt']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: bash scripts/setup-hosted-tools.sh
+      - name: Kill and resume live worker
+        env:
+          RECOVERY_OUTPUT: recovery-evidence
+        run: |
+          bash scripts/run-recovery-live.sh
+          node -e 'const e=require("./recovery-evidence/recovery.json"); if(e.mode!=="live" || !e.control.some(x=>x.signal==="SIGKILL") || e.verification.issues.length) process.exit(1); console.log("RECOVERY_EVIDENCE="+JSON.stringify(e))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-worker-recovery
+          path: recovery-evidence/recovery.json
+          retention-days: 30
+          if-no-files-found: error
