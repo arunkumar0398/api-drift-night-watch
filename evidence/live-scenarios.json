@@ -1,0 +1,133 @@
+{
+  "mode": "live",
+  "results": [
+    {
+      "name": "renamed-field",
+      "outcome": "verified",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "total_amount": 249.5,
+          "currency": "INR"
+        },
+        "issues": [
+          "Missing totalAmount"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "numeric-string",
+      "outcome": "verified",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": "249.50",
+          "currency": "INR"
+        },
+        "issues": [
+          "Invalid type for totalAmount"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "missing-currency",
+      "outcome": "verified",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5
+        },
+        "issues": [
+          "Missing currency"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "nested-response",
+      "outcome": "verified",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "123",
+            "totalAmount": 249.5,
+            "currency": "INR"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing totalAmount",
+          "Missing currency"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "changed-status",
+      "outcome": "verified",
+      "before": {
+        "status": 201,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": [
+          "Unexpected HTTP status 201"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      }
+    },
+    {
+      "name": "upstream-failure",
+      "outcome": "review",
+      "reason": "Unsupported upstream status 503"
+    }
+  ]
+}

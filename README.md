@@ -34,7 +34,7 @@ npm ci
 node scripts/agent-scenarios.mjs
 ```
 
-The default run uses Omega's scripted provider with deterministic migrations. The [live scenario workflow](.github/workflows/scenario-live.yml) runs local Omega investigators and verifiers and requests JSON proposals from Tirion. Proposals must match the declared migration before verification. Unsupported upstream errors are escalated. To run locally, configure the tools as below and use `bash scripts/run-scenarios-live.sh`.
+The [verified live scenario results](evidence/live-scenarios.json) record five verified migrations and one escalation in [the hosted run](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50624429243). Approved HTTP status mapping is applied by the contract adapter before proposal validation. Tirion proposals must match the declared migration. The default run uses Omega's scripted provider with deterministic migrations. The [live scenario workflow](.github/workflows/scenario-live.yml) runs local Omega investigators and verifiers and requests JSON proposals from Tirion. Proposals must match the declared migration before verification. Unsupported upstream errors are escalated. To run locally, configure the tools as below and use `bash scripts/run-scenarios-live.sh`.
 
 ## Local live run
 
