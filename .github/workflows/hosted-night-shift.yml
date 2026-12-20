@@ -1,0 +1,62 @@
+name: Hosted live night shift
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/night-shift-request.txt']
+permissions:
+  contents: read
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - name: Install verified local tools
+        run: bash scripts/setup-hosted-tools.sh
+      - name: Run first unattended segment
+        env:
+          SHIFT_STOP_AFTER_MS: '18000000'
+          SHIFT_ID: hosted-${{ github.run_id }}
+        run: |
+          bash scripts/run-night-shift-live.sh "$SHIFT_ID"
+          node -e 'const s=require("./runs/shifts/"+process.env.SHIFT_ID+"/state.json"); if(s.status!=="paused" || !s.completed) process.exit(1)'
+          node scripts/snapshot-hosted.mjs "$SHIFT_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: night-shift-checkpoint
+          path: hosted-checkpoint/
+          retention-days: 7
+          if-no-files-found: error
+  resume:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - name: Install verified local tools
+        run: bash scripts/setup-hosted-tools.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: night-shift-checkpoint
+          path: runs/
+      - name: Resume and verify six active hours
+        env:
+          SHIFT_ID: hosted-${{ github.run_id }}
+        run: |
+          bash scripts/run-night-shift-live.sh "$SHIFT_ID"
+          node scripts/collect-hosted-evidence.mjs "$SHIFT_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: night-shift-live-evidence
+          path: hosted-evidence/
+          retention-days: 30
+          if-no-files-found: error

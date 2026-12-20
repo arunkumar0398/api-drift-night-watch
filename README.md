@@ -39,6 +39,10 @@ This starts the local model and runs fresh, verified cycles at intervals for at 
 
 After an unclean kill, inspect the process and remove `runs/shifts/night-shift/writer.lock` only after confirming no writer is running. Keep local logs, model files and `.nightshift-private/` private. A completed shift is only a candidate for the event evidence requirement. Review timestamps and logs, and retain the actual live evidence.
 
+## Hosted shift
+
+The manually dispatchable Hosted live night shift workflow runs on standard GitHub-hosted Linux runners. It uses checksum-verified local tools and a local model. The first job pauses after approximately five hours of active time and transfers a checkpoint to a second job. The second job resumes until six active hours have elapsed. The handoff is recorded in the session log and downtime is excluded. The final artifact contains the validated cycle logs and shift state. A failed live cycle stops the workflow; inspect its logs before starting a new run. The workflow can also be started by changing `.github/night-shift-request.txt` on main. Hosted execution requires network access for the pinned downloads and sufficient runner disk and memory.
+
 ## Quality gate
 
 The GitHub Actions workflow runs tests, collects LCOV coverage, and waits for the SonarQube Cloud quality gate. The repository is linked to the [SonarQube Cloud project](https://sonarcloud.io/project/overview?id=arunkumar0398_api-drift-night-watch). CI analysis uses the default Sonar way gate and requires this GitHub repository secret.
