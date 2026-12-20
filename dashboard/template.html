@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Watch · Morning report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#e7edf6;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 20px 64px}header{border-bottom:1px solid #354357;padding-bottom:22px}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em}h2{font-size:23px}
+small,.muted{color:#aabbd0}.eyebrow{color:#72d9d0;letter-spacing:.15em;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.card,section{background:#1b2635;border:1px solid #344357;border-radius:14px;padding:18px}
+section{margin-top:18px}.metric{font-size:32px;font-weight:700;color:#72d9d0}.tag{display:inline-block;border-radius:20px;padding:3px 10px;font-size:13px;background:#21483e;color:#9af0c6}
+.review{background:#503c22;color:#ffda92}button,select{font:inherit;color:inherit;background:#263549;border:1px solid #53657d;border-radius:8px;padding:8px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #72d9d0}button[aria-pressed=true]{border-color:#72d9d0;color:#72d9d0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.rows{display:grid;gap:9px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#243245;border-radius:8px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101722;padding:14px;border-radius:8px;font-size:13px}
+ol{padding-left:24px}li{padding:5px 0}a{color:#86d9ff}.spaced{margin-top:16px}
+</style></head><body><main>
+<header><p class="eyebrow">API DRIFT NIGHT WATCH</p><h1>Morning report</h1><p class="muted">Overnight activity and independently recorded live checks</p></header>
+<div class="grid" id="metrics"></div>
+<section><h2>Shift activity</h2><p class="muted" id="shift-info"></p><div class="controls"><button id="show-cycles" aria-pressed="false">Show cycle timeline</button></div><ol id="cycles" hidden></ol></section>
+<section><h2>API scenarios</h2><p class="muted">Select a scenario to inspect its response and verification.</p><div class="controls" id="filters"></div><div class="rows" id="scenarios"></div>
+<div class="spaced" id="details" aria-live="polite"></div></section>
+<section><h2>Worker recovery</h2><p class="muted">Live process termination at the saved investigation checkpoint.</p><ol id="recovery"></ol><div id="verification"></div></section>
+<section><h2>Human review queue</h2><div id="review"></div></section>
+<section><h2>Evidence and quality</h2><p class="muted">The six-hour shift, scenario checks and recovery test are separate runs. Quality gate results are available in GitHub Actions.</p>
+<p><a href="../evidence/six-hour-live-shift.json">Shift evidence</a> · <a href="../evidence/live-scenarios.json">Scenario evidence</a> · <a href="../evidence/live-worker-recovery.json">Recovery evidence</a></p></section>
+<script>
+const report = /* REPORT_DATA */;
+const el = id => document.getElementById(id);
+function node(tag, text, cls) { const n=document.createElement(tag); if(text!==undefined)n.textContent=text; if(cls)n.className=cls; return n; }
+const stamp = s => s ? new Date(s).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'})+' IST' : 'Unknown';
+const hours = (report.shift.activeMs/3600000).toFixed(2);
+for(const [value,label] of [[hours+' h','Active shift time'],[report.shift.verified+'/'+report.shift.cycles,'Verified cycles'],[report.scenarios.filter(s=>s.outcome==='verified').length,'Live scenario repairs'],[report.scenarios.filter(s=>s.outcome==='review').length,'Review items']]){
+ const c=node('div',undefined,'card');c.append(node('div',value,'metric'),node('small',label));el('metrics').append(c);
+}
+el('shift-info').textContent=stamp(report.shift.start)+' — '+stamp(report.shift.end)+' · '+report.shift.sessions+' sessions · '+report.shift.status;
+let expanded=false;el('show-cycles').onclick=()=>{expanded=!expanded;el('cycles').hidden=!expanded;el('show-cycles').textContent=expanded?'Hide cycle timeline':'Show cycle timeline';el('show-cycles').setAttribute('aria-pressed',String(expanded));};
+for(const c of report.cycles) el('cycles').append(node('li',c.runId+' · '+stamp(c.at)));
+function detail(s){ const box=el('details');box.replaceChildren(node('h3',s.name));if(s.reason)box.append(node('p',s.reason,'tag review'));
+ const compare=node('div',undefined,'compare');for(const [label,data] of [['Before',s.before],['After',s.after]]){if(!data)continue;const c=node('div');c.append(node('small',label),node('pre',JSON.stringify(data,null,2)));compare.append(c);}box.append(compare);}
+function render(filter){el('scenarios').replaceChildren();for(const s of report.scenarios.filter(s=>filter==='All'||s.outcome===filter)){const row=node('div',undefined,'row');const b=node('button',s.name);b.onclick=()=>detail(s);row.append(b,node('span',s.outcome,s.outcome==='review'?'tag review':'tag'));el('scenarios').append(row);}}
+for(const f of ['All','verified','review']){const b=node('button',f);b.setAttribute('aria-pressed',String(f==='All'));b.onclick=()=>{for(const x of el('filters').children)x.setAttribute('aria-pressed',String(x===b));render(f);};el('filters').append(b);}
+render('All');detail(report.scenarios[0]);
+for(const e of report.recovery.control)el('recovery').append(node('li',stamp(e.at)+' · '+e.event.replaceAll('_',' ')+(e.signal?' · '+e.signal:'')+(e.pid?' · PID '+e.pid:'')));
+el('verification').append(node('pre',JSON.stringify(report.recovery.verification,null,2)));
+for(const s of report.scenarios.filter(s=>s.outcome==='review'))el('review').append(node('p',s.name+' · '+s.reason,'tag review'));
+</script></main></body></html>

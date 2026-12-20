@@ -16,6 +16,16 @@ npm run report -- demo-001
 
 The default demo uses Omega's scripted test provider and a deterministic baseline repair. Reusing an ID resumes the checkpoint. Tests kill a worker at a saved boundary and restart it.
 
+## Morning report dashboard
+
+Generate the report from the committed evidence and open `dashboard/index.html` in a browser.
+
+```sh
+node scripts/build-morning-report.mjs
+```
+
+The dashboard shows the shift summary, cycle timeline, live scenario comparisons, recovery events and review queue. It uses recorded evidence from separate runs. Regenerate it after changing evidence. The included HTML works offline.
+
 ## Multiple response scenarios
 
 ```sh
