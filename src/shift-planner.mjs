@@ -44,8 +44,15 @@ export async function selectShiftPlan(response, schema, policy) {
       if (!Number.isInteger(selection.choice) || !choices[selection.choice]) throw new Error('Invalid selection');
       const plan = choices[selection.choice];
       applyAdapterPlan(response, schema, policy, plan);
-      return plan;
+      return { plan, source: 'tirion' };
     } catch (error) { feedback = ' Previous selection failed: ' + error.message + '. Choose a valid index.'; }
   }
-  throw new Error('Tirion selection rejected');
+  // A single policy-approved plan can be applied without model selection.
+  // Record this fallback so the report distinguishes it from Tirion decisions.
+  const valid = choices.filter(plan => {
+    try { applyAdapterPlan(response, schema, policy, plan); return true; }
+    catch { return false; }
+  });
+  if (valid.length === 1) return { plan: valid[0], source: 'deterministic-fallback' };
+  throw new Error('Tirion selection rejected and no unique safe plan exists');
 }

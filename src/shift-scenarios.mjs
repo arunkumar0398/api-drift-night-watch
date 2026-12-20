@@ -50,13 +50,15 @@ export async function processCase(item, { observe, propose }) {
   const start = performance.now();
   const before = await observe(item.response, item, 'investigator');
   const decision = classify(before, item);
-  let plan, after;
+  let plan, after, source;
   if (decision === 'repair') {
-    plan = await propose(before, item.schema, item.policy);
+    const proposal = await propose(before, item.schema, item.policy);
+    plan = proposal.plan ?? proposal;
+    source = proposal.source ?? 'scripted';
     const candidate = applyAdapterPlan(before, item.schema, item.policy, plan);
     after = await observe(candidate, item, 'verifier');
     if (after.issues.length) throw new Error('Independent verification failed');
   }
-  return { name: item.name, service: item.service, decision, before, ...(plan ? { plan, after } : {}),
+  return { name: item.name, service: item.service, decision, before, ...(plan ? { plan, after, source } : {}),
     processingMs: Math.round(performance.now() - start) };
 }
