@@ -4,11 +4,11 @@ import { performance } from 'node:perf_hooks';
 import { setTimeout as delay } from 'node:timers/promises';
 import { cases, processCase } from './shift-scenarios.mjs';
 import { observeCase } from './shift-observer.mjs';
-import { proposeAdapterPlan } from './contract-tirion.mjs';
+import { selectShiftPlan } from './shift-planner.mjs';
 
 export async function runRotatingShift({ root, id, live = false, cycles = 6, intervalMs = 1000,
   observe = (response, item, role) => observeCase(response, item, role, live),
-  propose = live ? proposeAdapterPlan : undefined } = {}) {
+  propose = live ? selectShiftPlan : undefined } = {}) {
   if (!/^[a-zA-Z0-9_-]{1,40}$/.test(id || '') || !Number.isSafeInteger(cycles) || cycles < 1 ||
       !Number.isFinite(intervalMs) || intervalMs < 0 || !propose) throw new Error('Invalid shift configuration');
   const dir = join(root, id);

@@ -1,0 +1,51 @@
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { applyAdapterPlan } from './contract-adapter.mjs';
+
+// Enumerate permitted operations from the policy. Selection is checked against the schema.
+export function planChoices(response, schema, policy) {
+  const choices = [{}];
+  for (const envelope of policy.envelopes || []) {
+    if (response.body && Object.hasOwn(response.body, envelope)) choices.push({ unwrap: envelope });
+  }
+  const source = choices[1]?.unwrap ? response.body[choices[1].unwrap] : response.body;
+  if (!source || typeof source !== 'object') return choices;
+  for (const [target, aliases] of Object.entries(policy.aliases || {}))
+    for (const alias of aliases) if (Object.hasOwn(source, alias))
+      choices.push({ rename: { [alias]: target } });
+  for (const [key, rule] of Object.entries(schema.properties))
+    if (['number', 'integer'].includes(rule.type) && typeof source[key] === 'string')
+      choices.push({ number: [key] });
+  return choices;
+}
+
+export async function selectShiftPlan(response, schema, policy) {
+  const choices = planChoices(response, schema, policy);
+  const prompt = 'Select the index of the instruction plan that repairs the API response. ' +
+    'Return only JSON with one integer key choice. The selected plan must satisfy the schema. ' +
+    'Response: ' + JSON.stringify({ status: response.status, body: response.body }) +
+    ' Schema: ' + JSON.stringify(schema) + ' Plans by index: ' + JSON.stringify(choices);
+  let feedback = '';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const output = await new Promise((resolve, reject) => {
+      const child = spawn(process.env.TIRION_BIN || 'tirion', ['--prompt', prompt + feedback,
+        '--prompt-permission-mode', 'fail-on-ask', '--instructions-file',
+        fileURLToPath(new URL('./adapter-tirion-instructions.txt', import.meta.url)),
+        '--deny-tool', '*', '--no-subagents', '--max-model-requests', '1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+      let stdout = '';
+      child.stdout.on('data', chunk => { stdout = (stdout + chunk).slice(-16000); });
+      child.stderr.resume();
+      const timer = setTimeout(() => child.kill('SIGKILL'), 600000);
+      child.once('error', error => { clearTimeout(timer); reject(error); });
+      child.once('close', code => { clearTimeout(timer); code === 0 ? resolve(stdout) : reject(new Error('Tirion failed')); });
+    });
+    try {
+      const selection = JSON.parse(output.trim());
+      if (!Number.isInteger(selection.choice) || !choices[selection.choice]) throw new Error('Invalid selection');
+      const plan = choices[selection.choice];
+      applyAdapterPlan(response, schema, policy, plan);
+      return plan;
+    } catch (error) { feedback = ' Previous selection failed: ' + error.message + '. Choose a valid index.'; }
+  }
+  throw new Error('Tirion selection rejected');
+}
