@@ -1,0 +1,60 @@
+name: Six-hour rotating live shift
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/long-rotating-request.txt']
+permissions:
+  contents: read
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: bash scripts/setup-hosted-tools.sh
+      - name: Run three-hour segment
+        env:
+          SHIFT_ID: long-first
+          SHIFT_DURATION_MS: '10800000'
+          SHIFT_INTERVAL_MS: '900000'
+        run: |
+          bash scripts/run-rotating-live.sh > rotating-result.json
+          node -e 'const s=require("./rotating-result.json"); if(!s.live || s.status!=="complete" || s.processingMs+s.waitingMs<10800000 || !s.results.some(x=>x.source==="tirion") || !s.results.some(x=>x.decision==="review") || !s.results.some(x=>x.decision==="healthy")) process.exit(1); console.log("Segment evidence",JSON.stringify({cycles:s.results.length,processingMs:s.processingMs,waitingMs:s.waitingMs,model:s.results.filter(x=>x.source==="tirion").length,fallback:s.results.filter(x=>x.source==="deterministic-fallback").length}))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rotating-live-first
+          path: |
+            rotating-result.json
+            runs/rotating/long-first/events.jsonl
+          retention-days: 30
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: bash scripts/setup-hosted-tools.sh
+      - name: Run three-hour segment
+        env:
+          SHIFT_ID: long-second
+          SHIFT_DURATION_MS: '10800000'
+          SHIFT_INTERVAL_MS: '900000'
+        run: |
+          bash scripts/run-rotating-live.sh > rotating-result.json
+          node -e 'const s=require("./rotating-result.json"); if(!s.live || s.status!=="complete" || s.processingMs+s.waitingMs<10800000 || !s.results.some(x=>x.source==="tirion") || !s.results.some(x=>x.decision==="review") || !s.results.some(x=>x.decision==="healthy")) process.exit(1); console.log("Segment evidence",JSON.stringify({cycles:s.results.length,processingMs:s.processingMs,waitingMs:s.waitingMs,model:s.results.filter(x=>x.source==="tirion").length,fallback:s.results.filter(x=>x.source==="deterministic-fallback").length}))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rotating-live-second
+          path: |
+            rotating-result.json
+            runs/rotating/long-second/events.jsonl
+          retention-days: 30

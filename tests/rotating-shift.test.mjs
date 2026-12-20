@@ -21,3 +21,18 @@ test('rotation repairs three services and queues unsafe cases', async () => {
     assert.equal(classify({ status: 503 }, cases[4]), 'review');
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+test('duration mode accounts for processing and bounded waiting and checks resume settings', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'rotation-duration-'));
+  try {
+    const options = { root, id: 'duration', durationMs: 40, intervalMs: 100,
+      observe: probeCase, propose: async () => ({ rename: { amount: 'total' } }) };
+    const state = await runRotatingShift(options);
+    assert.equal(state.status, 'complete');
+    assert.ok(state.processingMs + state.waitingMs >= 40);
+    assert.ok(state.results.length >= 1);
+    assert.deepEqual(await runRotatingShift(options), state);
+    await assert.rejects(runRotatingShift({ ...options, durationMs: 41 }), /settings/);
+    await assert.rejects(runRotatingShift({ ...options, id: 'bad', durationMs: -1 }), /configuration/);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});

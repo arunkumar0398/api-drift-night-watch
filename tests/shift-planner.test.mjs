@@ -26,12 +26,12 @@ test('selection validates model output and retries invalid choices', async () =>
   const executable = join(dir, 'tirion');
   const previous = process.env.TIRION_BIN;
   try {
-    await writeFile(executable, '#!/usr/bin/env node\nconsole.log(\'{"choice":1}\');\n');
+    await writeFile(executable, '#!/usr/bin/env node\nconsole.log(\'{"choice":0}\');\n');
     await chmod(executable, 0o755);
     process.env.TIRION_BIN = executable;
     const item = cases[0];
     assert.deepEqual(await selectShiftPlan(item.response, item.schema, item.policy), { plan: { rename: { amount: 'total' } }, source: 'tirion' });
-    await writeFile(executable, '#!/usr/bin/env node\nconsole.log(\'{"choice":0}\');\n');
+    await writeFile(executable, '#!/usr/bin/env node\nconsole.log(\'{"choice":99}\');\n');
     assert.deepEqual(await selectShiftPlan(item.response, item.schema, item.policy), { plan: { rename: { amount: 'total' } }, source: 'deterministic-fallback' });
   } finally {
     if (previous === undefined) delete process.env.TIRION_BIN;

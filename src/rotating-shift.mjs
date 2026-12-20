@@ -6,11 +6,12 @@ import { cases, processCase } from './shift-scenarios.mjs';
 import { observeCase } from './shift-observer.mjs';
 import { selectShiftPlan } from './shift-planner.mjs';
 
-export async function runRotatingShift({ root, id, live = false, cycles = 6, intervalMs = 1000,
+export async function runRotatingShift({ root, id, live = false, cycles = 6, intervalMs = 1000, durationMs = null,
   observe = (response, item, role) => observeCase(response, item, role, live),
   propose = live ? selectShiftPlan : undefined } = {}) {
   if (!/^[a-zA-Z0-9_-]{1,40}$/.test(id || '') || !Number.isSafeInteger(cycles) || cycles < 1 ||
-      !Number.isFinite(intervalMs) || intervalMs < 0 || !propose) throw new Error('Invalid shift configuration');
+      !Number.isFinite(intervalMs) || intervalMs < 0 ||
+      (durationMs !== null && (!Number.isSafeInteger(durationMs) || durationMs < 1)) || !propose) throw new Error('Invalid shift configuration');
   const dir = join(root, id);
   await mkdir(dir, { recursive: true });
   const lock = join(dir, 'writer.lock');
@@ -25,13 +26,15 @@ export async function runRotatingShift({ root, id, live = false, cycles = 6, int
   try {
     try { state = JSON.parse(await readFile(statePath, 'utf8')); }
     catch (e) { if (e.code !== 'ENOENT') throw e; }
-    if (state && (state.live !== live || state.target !== cycles || state.intervalMs !== intervalMs))
+    if (state && (state.live !== live || state.target !== cycles || state.intervalMs !== intervalMs || (state.durationMs ?? null) !== durationMs))
       throw new Error('Cannot change shift settings on resume');
-    state ||= { id, live, target: cycles, intervalMs, status: 'running', results: [], processingMs: 0, waitingMs: 0 };
+    state ||= { id, live, target: cycles, intervalMs, durationMs, status: 'running', results: [], processingMs: 0, waitingMs: 0 };
     if (state.status === 'complete') return state;
     state.status = 'running';
     await save();
-    while (state.results.length < cycles) {
+    const remaining = () => durationMs === null ? Infinity : Math.max(0, durationMs - state.processingMs - state.waitingMs);
+    const hasWork = () => durationMs === null ? state.results.length < cycles : remaining() > 0;
+    while (hasWork()) {
       const item = cases[state.results.length % cases.length];
       const start = performance.now();
       const result = await processCase(item, { observe, propose });
@@ -40,9 +43,9 @@ export async function runRotatingShift({ root, id, live = false, cycles = 6, int
       state.processingMs += processingMs;
       await log({ event: 'cycle_completed', name: item.name, decision: result.decision, processingMs });
       await save();
-      if (state.results.length < cycles && intervalMs) {
+      if (hasWork() && intervalMs) {
         const waitStart = performance.now();
-        await delay(intervalMs);
+        await delay(Math.min(intervalMs, remaining()));
         const waitingMs = Math.round(performance.now() - waitStart);
         state.waitingMs += waitingMs;
         await log({ event: 'wait_completed', waitingMs });

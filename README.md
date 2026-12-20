@@ -130,3 +130,9 @@ The [event rules](https://www.wemakedevs.org/hackathons/nightshift/rules) requir
 - [SonarQube Cloud GitHub integration](https://docs.sonarsource.com/sonarqube-cloud/discovering-sonarcloud/integration-with-devops-platforms/github)
 
 MIT license.
+
+## Rotating live shift
+
+The rotating pilot covers renamed fields, numeric conversion, nested responses, healthy responses and cases requiring review. The planner offers schema- and policy-validated choices to Tirion. Selection is constrained and some cases have only one valid choice. The [live pilot evidence](evidence/rotating-model-selection.json) records the actual model and fallback sources. [Hosted pilot](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50648258097).
+
+The long rotating workflow runs two sequential three-hour segments on hosted runners. Each segment records processing and waiting time separately, plus cycle decisions and source. The runner handoff and setup are excluded. Download both artifacts from the workflow to verify the combined duration. This remains a synthetic service demonstration.

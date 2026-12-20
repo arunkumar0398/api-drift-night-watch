@@ -14,6 +14,7 @@ const propose = live ? undefined : async (response, schema, policy) => {
   return plan;
 };
 const state = await runRotatingShift({ root: 'runs/rotating', id: process.env.SHIFT_ID || 'pilot',
-  live, cycles: Number(process.env.SHIFT_CYCLES || 6), intervalMs: Number(process.env.SHIFT_INTERVAL_MS || 1000),
+  live, durationMs: process.env.SHIFT_DURATION_MS ? Number(process.env.SHIFT_DURATION_MS) : null,
+  cycles: Number(process.env.SHIFT_CYCLES || 6), intervalMs: Number(process.env.SHIFT_INTERVAL_MS || 1000),
   ...(propose ? { propose } : {}) });
 console.log(JSON.stringify(state, null, 2));
