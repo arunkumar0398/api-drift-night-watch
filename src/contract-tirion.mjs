@@ -3,13 +3,19 @@ import { fileURLToPath } from 'node:url';
 import { applyAdapterPlan } from './contract-adapter.mjs';
 
 export async function proposeAdapterPlan(response, schema, policy, executable = process.env.TIRION_BIN || 'tirion') {
-  const prompt = 'Return JSON instructions for a transformation, never the transformed API body. ' +
-    'The JSON object has only these optional instruction keys: unwrap, rename, number, defaults. ' +
-    'For example, an unrelated rename instruction is {"rename":{"oldLabel":"label"}}. ' +
-    'Use actual names from the observed response and policy. unwrap is a string, rename is a map, ' +
-    'number and defaults are arrays of field names. Omit unused instructions. ' +
-    'Schema: ' + JSON.stringify(schema) + ' Policy: ' + JSON.stringify(policy) +
-    ' Observed response: ' + JSON.stringify(response);
+  const allowed = {
+    unwrap: policy.envelopes || [],
+    rename: policy.aliases || {},
+    number: Object.entries(schema.properties).filter(([, rule]) =>
+      ['number', 'integer'].includes(rule.type)).map(([key]) => key),
+    defaults: Object.keys(policy.defaults || {})
+  };
+  const prompt = 'Return a JSON object of transformation instructions. ' +
+    'Only use names from Allowed operations. Rename maps an observed alias to its canonical field. ' +
+    'Number lists canonical fields containing numeric strings. Defaults is only for missing fields listed in Allowed operations.defaults. ' +
+    'Unwrap is only for a present envelope listed in Allowed operations.unwrap. ' +
+    'Omit unused operations. Allowed operations: ' + JSON.stringify(allowed) +
+    ' Schema: ' + JSON.stringify(schema) + ' Observed response: ' + JSON.stringify(response);
   let feedback = '';
   for (let attempt = 0; attempt < 2; attempt++) {
     const output = await new Promise((resolve, reject) => {
