@@ -1,0 +1,145 @@
+{
+  "mode": "deterministic migrations",
+  "results": [
+    {
+      "name": "renamed-field",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "total_amount": 249.5,
+          "currency": "INR"
+        },
+        "issues": [
+          "Missing totalAmount"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      },
+      "outcome": "repaired"
+    },
+    {
+      "name": "numeric-string",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": "249.50",
+          "currency": "INR"
+        },
+        "issues": [
+          "Invalid type for totalAmount"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      },
+      "outcome": "repaired"
+    },
+    {
+      "name": "missing-currency",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5
+        },
+        "issues": [
+          "Missing currency"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      },
+      "outcome": "repaired"
+    },
+    {
+      "name": "nested-response",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "123",
+            "totalAmount": 249.5,
+            "currency": "INR"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing totalAmount",
+          "Missing currency"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      },
+      "outcome": "repaired"
+    },
+    {
+      "name": "changed-status",
+      "before": {
+        "status": 201,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": [
+          "Unexpected HTTP status 201"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "123",
+          "totalAmount": 249.5,
+          "currency": "INR"
+        },
+        "issues": []
+      },
+      "outcome": "repaired"
+    },
+    {
+      "name": "upstream-failure",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing totalAmount",
+          "Missing currency"
+        ]
+      },
+      "outcome": "review",
+      "reason": "Unsupported upstream status 503"
+    }
+  ]
+}

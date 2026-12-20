@@ -16,6 +16,17 @@ npm run report -- demo-001
 
 The default demo uses Omega's scripted test provider and a deterministic baseline repair. Reusing an ID resumes the checkpoint. Tests kill a worker at a saved boundary and restart it.
 
+## Multiple response scenarios
+
+```sh
+node scripts/multi-scenario.mjs
+node --test tests/scenarios.test.mjs
+```
+
+This separate deterministic checkpoint probes real loopback HTTP responses for renamed fields, numeric strings, missing currency, nested data and an approved 201 status. It applies only declared migrations and independently checks the resulting HTTP response. An upstream 503 is escalated for review. The currency default and accepted status are explicit contract assumptions.
+
+The [offline results](evidence/multi-scenario-offline.json) cover five repairs and one escalation. This suite does not use Tirion or Omega. The existing live shift still uses the original order fixture and its evidence remains unchanged.
+
 ## Local live run
 
 Install Tirion and llama.cpp separately. Supply absolute paths to the executables and a tool-capable GGUF model. The earlier single-task run used [Qwen3-4B-Instruct-2507 Q4_K_M](https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF), SHA-256 `2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e`. Verify the model checksum before use.
