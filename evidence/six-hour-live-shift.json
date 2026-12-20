@@ -1,0 +1,1339 @@
+{
+  "state": {
+    "id": "hosted-50587609223",
+    "live": true,
+    "durationMs": 21600000,
+    "intervalMs": 900000,
+    "activeMs": 21600033.272811025,
+    "completed": 22,
+    "pending": null,
+    "status": "complete",
+    "sixHourLiveCandidate": true
+  },
+  "events": [
+    {
+      "at": "2026-12-20T05:46:52.542Z",
+      "event": "session_started",
+      "live": true
+    },
+    {
+      "at": "2026-12-20T05:51:20.870Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-1",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T06:08:39.447Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-2",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T06:26:00.036Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-3",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T06:43:18.001Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-4",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T07:00:34.025Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-5",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T07:17:48.353Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-6",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T07:35:04.414Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-7",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T07:52:19.255Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-8",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T08:09:33.985Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-9",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T08:26:47.825Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-10",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T08:44:03.540Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-11",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T09:01:20.529Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-12",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T09:18:36.177Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-13",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T09:35:56.304Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-14",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T09:53:09.318Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-15",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T10:10:24.199Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-16",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T10:27:35.238Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-17",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T10:44:52.923Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-18",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T10:46:52.559Z",
+      "event": "session_ended",
+      "status": "paused",
+      "activeMs": 18000016,
+      "completed": 18
+    },
+    {
+      "at": "2026-12-20T10:47:32.199Z",
+      "event": "session_started",
+      "live": true
+    },
+    {
+      "at": "2026-12-20T10:50:06.143Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-19",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T11:06:49.175Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-20",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T11:23:30.548Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-21",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T11:40:11.254Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-22",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    },
+    {
+      "at": "2026-12-20T11:47:32.216Z",
+      "event": "session_ended",
+      "status": "complete",
+      "activeMs": 21600033,
+      "completed": 22
+    }
+  ],
+  "cycles": [
+    {
+      "at": "2026-12-20T05:51:20.870Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-1",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T05:46:52.545Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T05:47:17.388Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T05:47:17.389Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T05:50:52.837Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T05:50:52.837Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T05:51:20.863Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T05:51:20.865Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T05:51:20.868Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T06:08:39.447Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-2",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T06:06:20.920Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T06:06:39.747Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T06:06:39.748Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T06:08:17.302Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T06:08:17.302Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T06:08:39.438Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T06:08:39.442Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T06:08:39.445Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T06:26:00.036Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-3",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T06:23:39.504Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T06:23:58.639Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T06:23:58.640Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T06:25:37.938Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T06:25:37.939Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T06:26:00.031Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T06:26:00.031Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T06:26:00.034Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T06:43:18.001Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-4",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T06:41:00.089Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T06:41:19.081Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T06:41:19.082Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T06:42:57.021Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T06:42:57.022Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T06:43:17.997Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T06:43:17.998Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T06:43:18.000Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T07:00:34.025Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-5",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T06:58:18.047Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T06:58:36.223Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T06:58:36.224Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T07:00:14.168Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T07:00:14.169Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T07:00:34.020Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T07:00:34.021Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T07:00:34.024Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T07:17:48.353Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-6",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T07:15:34.081Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T07:15:51.256Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T07:15:51.258Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T07:17:28.446Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T07:17:28.446Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T07:17:48.348Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T07:17:48.349Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T07:17:48.352Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T07:35:04.414Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-7",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T07:32:48.410Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T07:33:06.901Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T07:33:06.902Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T07:34:43.833Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T07:34:43.833Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T07:35:04.408Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T07:35:04.409Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T07:35:04.413Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T07:52:19.255Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-8",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T07:50:05.168Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T07:50:21.643Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T07:50:21.644Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T07:51:59.314Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T07:51:59.315Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T07:52:19.250Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T07:52:19.250Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T07:52:19.253Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T08:09:33.985Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-9",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T08:07:19.296Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T08:07:37.550Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T08:07:37.552Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T08:09:14.689Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T08:09:14.689Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T08:09:33.981Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T08:09:33.981Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T08:09:33.984Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T08:26:47.825Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-10",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T08:24:34.040Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T08:24:50.674Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T08:24:50.675Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T08:26:27.849Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T08:26:27.849Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T08:26:47.821Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T08:26:47.822Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T08:26:47.824Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T08:44:03.540Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-11",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T08:41:47.880Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T08:42:05.605Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T08:42:05.606Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T08:43:42.711Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T08:43:42.712Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T08:44:03.536Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T08:44:03.537Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T08:44:03.539Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T09:01:20.529Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-12",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T08:59:03.590Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T08:59:22.587Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T08:59:22.588Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T09:01:00.227Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T09:01:00.228Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T09:01:20.524Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T09:01:20.525Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T09:01:20.527Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T09:18:36.177Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-13",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T09:16:20.575Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T09:16:37.515Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T09:16:37.516Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T09:18:14.807Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T09:18:14.807Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T09:18:36.171Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T09:18:36.172Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T09:18:36.175Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T09:35:56.304Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-14",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T09:33:36.229Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T09:33:57.013Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T09:33:57.014Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T09:35:35.492Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T09:35:35.493Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T09:35:56.299Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T09:35:56.299Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T09:35:56.302Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T09:53:09.318Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-15",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T09:50:56.341Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T09:51:13.187Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T09:51:13.188Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T09:52:49.814Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T09:52:49.815Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T09:53:09.314Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T09:53:09.314Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T09:53:09.317Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T10:10:24.199Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-16",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T10:08:09.370Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T10:08:26.435Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T10:08:26.435Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T10:10:03.746Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T10:10:03.746Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T10:10:24.193Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T10:10:24.195Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T10:10:24.197Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T10:27:35.238Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-17",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T10:25:24.227Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T10:25:38.420Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T10:25:38.422Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T10:27:16.021Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T10:27:16.021Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T10:27:35.233Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T10:27:35.234Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T10:27:35.236Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T10:44:52.923Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-18",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T10:42:35.291Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T10:42:54.713Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T10:42:54.714Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T10:44:33.176Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T10:44:33.176Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T10:44:52.918Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T10:44:52.919Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T10:44:52.922Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T10:50:06.143Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-19",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T10:47:32.201Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T10:47:55.197Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T10:47:55.197Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T10:49:40.929Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T10:49:40.929Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T10:50:06.138Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T10:50:06.138Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T10:50:06.141Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T11:06:49.175Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-20",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T11:05:06.197Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T11:05:26.032Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T11:05:26.033Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T11:06:25.605Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T11:06:25.606Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T11:06:49.170Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T11:06:49.171Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T11:06:49.174Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T11:23:30.548Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-21",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T11:21:49.206Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T11:22:08.591Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T11:22:08.592Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T11:23:07.301Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T11:23:07.302Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T11:23:30.543Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T11:23:30.544Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T11:23:30.547Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T11:40:11.254Z",
+      "event": "cycle_completed",
+      "runId": "hosted-50587609223-22",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062",
+      "events": [
+        {
+          "at": "2026-12-20T11:38:30.604Z",
+          "event": "created",
+          "repair": "tirion",
+          "provider": "omega-local"
+        },
+        {
+          "at": "2026-12-20T11:38:49.175Z",
+          "event": "investigated",
+          "issues": [
+            "Expected finite numeric totalAmount",
+            "Expected totalAmount 249.5"
+          ]
+        },
+        {
+          "at": "2026-12-20T11:38:49.175Z",
+          "event": "checkpoint",
+          "phase": "investigated"
+        },
+        {
+          "at": "2026-12-20T11:39:47.840Z",
+          "event": "repair_attempted",
+          "repair": "tirion"
+        },
+        {
+          "at": "2026-12-20T11:39:47.840Z",
+          "event": "checkpoint",
+          "phase": "repaired"
+        },
+        {
+          "at": "2026-12-20T11:40:11.250Z",
+          "event": "verified",
+          "agent": "omega-verifier",
+          "issues": []
+        },
+        {
+          "at": "2026-12-20T11:40:11.251Z",
+          "event": "checkpoint",
+          "phase": "verified"
+        },
+        {
+          "at": "2026-12-20T11:40:11.253Z",
+          "event": "checkpoint",
+          "phase": "complete"
+        }
+      ]
+    }
+  ]
+}
