@@ -37,6 +37,7 @@ export async function observeScenario(response, role, provider = 'scripted') {
 export async function proposeWithTirion(before) {
   const expected = proposeMigration(before.status, before.body);
   const basePrompt = 'Return only a JSON object with exactly two keys, status and body. ' +
+    'Set status to the contract status, including for approved alternative success statuses. ' +
     'The body must contain only the canonical contract fields. Contract: ' + JSON.stringify(contract) +
     '. Observed response: ' + JSON.stringify({ status: before.status, body: before.body }) +
     '. Unwrap data if present, rename declared aliases, convert numeric strings and apply declared defaults.';
