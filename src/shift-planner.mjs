@@ -20,7 +20,11 @@ export function planChoices(response, schema, policy) {
 }
 
 export async function selectShiftPlan(response, schema, policy) {
-  const choices = planChoices(response, schema, policy);
+  const choices = planChoices(response, schema, policy).filter(plan => {
+    try { applyAdapterPlan(response, schema, policy, plan); return true; }
+    catch { return false; }
+  });
+  if (!choices.length) throw new Error('No valid policy choices');
   const prompt = 'Perform a classification task. Do not inspect files or execute tools. ' +
     'Choose the plan index that makes the response satisfy the schema. ' +
     'Output a JSON object containing only the integer property choice. ' +
