@@ -1,0 +1,96 @@
+{
+  "mode": "live",
+  "control": [
+    {
+      "at": "2026-12-20T13:04:19.408Z",
+      "event": "worker_started",
+      "pid": 2450
+    },
+    {
+      "at": "2026-12-20T13:04:45.905Z",
+      "event": "checkpoint_confirmed",
+      "phase": "investigated"
+    },
+    {
+      "at": "2026-12-20T13:04:45.915Z",
+      "event": "worker_stopped",
+      "signal": "SIGKILL"
+    },
+    {
+      "at": "2026-12-20T13:04:45.918Z",
+      "event": "worker_restarted",
+      "pid": 2467
+    },
+    {
+      "at": "2026-12-20T13:07:32.615Z",
+      "event": "recovery_verified",
+      "phase": "complete",
+      "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+    }
+  ],
+  "workflow": [
+    {
+      "at": "2026-12-20T13:04:20.903Z",
+      "event": "created",
+      "id": "recovery",
+      "repair": "tirion",
+      "provider": "omega-local"
+    },
+    {
+      "at": "2026-12-20T13:04:45.885Z",
+      "event": "investigated",
+      "id": "recovery",
+      "issues": [
+        "Expected finite numeric totalAmount",
+        "Expected totalAmount 249.5"
+      ]
+    },
+    {
+      "at": "2026-12-20T13:04:45.893Z",
+      "event": "checkpoint",
+      "id": "recovery",
+      "phase": "investigated"
+    },
+    {
+      "at": "2026-12-20T13:07:04.356Z",
+      "event": "repair_attempted",
+      "id": "recovery",
+      "repair": "tirion"
+    },
+    {
+      "at": "2026-12-20T13:07:04.357Z",
+      "event": "checkpoint",
+      "id": "recovery",
+      "phase": "repaired"
+    },
+    {
+      "at": "2026-12-20T13:07:32.590Z",
+      "event": "verified",
+      "id": "recovery",
+      "agent": "omega-verifier",
+      "issues": []
+    },
+    {
+      "at": "2026-12-20T13:07:32.591Z",
+      "event": "checkpoint",
+      "id": "recovery",
+      "phase": "verified"
+    },
+    {
+      "at": "2026-12-20T13:07:32.596Z",
+      "event": "checkpoint",
+      "id": "recovery",
+      "phase": "complete"
+    }
+  ],
+  "verification": {
+    "status": 200,
+    "body": {
+      "id": "123",
+      "totalAmount": 249.5,
+      "currency": "INR"
+    },
+    "issues": [],
+    "hash": "84cc2b411de658fa12c94939f48f3e95f6a320497d99cad91128d32af19bb062"
+  }
+}

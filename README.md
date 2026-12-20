@@ -63,6 +63,17 @@ After an unclean kill, inspect the process and remove `runs/shifts/night-shift/w
 
 The manually dispatchable Hosted live night shift workflow runs on standard GitHub-hosted Linux runners. It uses checksum-verified local tools and a local model. The first job pauses after approximately five hours of active time and transfers a checkpoint to a second job. The second job resumes until six active hours have elapsed. The handoff is recorded in the session log and downtime is excluded. The final artifact contains the validated cycle logs and shift state. A failed live cycle stops the workflow; inspect its logs before starting a new run. The workflow can also be started by changing `.github/night-shift-request.txt` on main. Hosted execution requires network access for the pinned downloads and sufficient runner disk and memory.
 
+## Live process recovery
+
+The [live recovery evidence](evidence/live-worker-recovery.json) records a worker killed with SIGKILL after the investigation checkpoint was saved. A new worker resumed, used Tirion for the repair and completed Omega verification with HTTP 200 and no contract issues. The [hosted run](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50628748587) includes the control and workflow timestamps.
+
+```sh
+node scripts/recovery-demo.mjs
+bash scripts/run-recovery-live.sh
+```
+
+The first command uses scripted agents. The second requires the local tools configured above. Termination is deliberately triggered at the saved checkpoint to make recovery reproducible.
+
 ## Quality gate
 
 The GitHub Actions workflow runs tests, collects LCOV coverage, and waits for the SonarQube Cloud quality gate. The repository is linked to the [SonarQube Cloud project](https://sonarcloud.io/project/overview?id=arunkumar0398_api-drift-night-watch). CI analysis uses the default Sonar way gate and requires this GitHub repository secret.
