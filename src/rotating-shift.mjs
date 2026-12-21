@@ -41,7 +41,8 @@ export async function runRotatingShift({ root, id, live = false, cycles = 6, int
       const processingMs = Math.round(performance.now() - start);
       state.results.push(result);
       state.processingMs += processingMs;
-      await log({ event: 'cycle_completed', name: item.name, decision: result.decision, processingMs });
+      await log({ event: 'cycle_completed', name: item.name, decision: result.decision,
+        ...(result.source ? { source: result.source } : {}), processingMs });
       await save();
       if (hasWork() && intervalMs) {
         const waitStart = performance.now();

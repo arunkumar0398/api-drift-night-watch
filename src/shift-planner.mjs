@@ -33,6 +33,8 @@ export async function selectShiftPlan(response, schema, policy) {
     ' Schema: ' + JSON.stringify(schema) + ' Indexed plans: ' +
     JSON.stringify(choices.map((plan, choice) => ({ choice, plan })));
   let feedback = '';
+  const timeoutMs = Number(process.env.TIRION_TIMEOUT_MS || 600000);
+  const retryDelayMs = Number(process.env.TIRION_RETRY_DELAY_MS || 0);
   for (let attempt = 0; attempt < 2; attempt++) {
     let output = '';
     try {
@@ -45,7 +47,7 @@ export async function selectShiftPlan(response, schema, policy) {
       child.stdout.on('data', chunk => { stdout = (stdout + chunk).slice(-16000); });
       let stderr = '';
       child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-2000); });
-      const timer = setTimeout(() => child.kill('SIGKILL'), 600000);
+      const timer = setTimeout(() => child.kill('SIGKILL'), timeoutMs);
       child.once('error', error => { clearTimeout(timer); reject(error); });
       child.once('close', (code, signal) => {
         clearTimeout(timer);
@@ -57,7 +59,11 @@ export async function selectShiftPlan(response, schema, policy) {
       const plan = choices[selection.choice];
       applyAdapterPlan(response, schema, policy, plan);
       return { plan, source: 'tirion' };
-    } catch (error) { console.error('Rejected selection:', output.slice(0, 500), error.message.slice(0, 2200)); feedback = ' Previous selection failed. Return only a valid JSON choice.'; }
+    } catch (error) {
+      console.error('Rejected selection:', output.slice(0, 500), error.message.slice(0, 2200));
+      feedback = ' Previous selection failed. Return only a valid JSON choice.';
+      if (attempt === 0 && retryDelayMs > 0) await new Promise(r => setTimeout(r, retryDelayMs));
+    }
   }
   // A single policy-approved plan can be applied without model selection.
   // Record this fallback so the report distinguishes it from Tirion decisions.

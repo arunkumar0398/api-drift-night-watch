@@ -20,8 +20,18 @@ export async function observeCase(response, item, role, live) {
       'Probe recorded.'
     ] });
   }
-  await runAgent({ name: role, instructions: 'Call inspect_response once and report the result.',
-    model: model.id, tools: [inspect] }, 'Check the API contract.', { providers: [model], maxTurns: 4 });
-  if (!result) throw new Error('Agent did not probe');
-  return result;
+  const maxAttempts = live ? 3 : 1;
+  const retryDelayMs = Number(process.env.OMEGA_RETRY_DELAY_MS || 5000);
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      await runAgent({ name: role, instructions: 'Call inspect_response once and report the result.',
+        model: model.id, tools: [inspect] }, 'Check the API contract.', { providers: [model], maxTurns: 4 });
+      if (!result) throw new Error('Agent did not probe');
+      return result;
+    } catch (error) {
+      if (attempt + 1 >= maxAttempts) throw error;
+      console.error('Observer attempt failed, retrying:', role, attempt + 1, error.message);
+      if (retryDelayMs > 0) await new Promise(r => setTimeout(r, retryDelayMs));
+    }
+  }
 }
