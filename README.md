@@ -1,144 +1,247 @@
 # API Drift Night Watch
 
-## Latest overnight result
+**An autonomous, crash-recoverable API contract watchtower that detects upstream response drift overnight, applies only policy-approved repairs, independently verifies HTTP responses, and hands developers a morning report.**
 
-The [rotating live workflow](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50649337917) completed two sequential three-hour segments. It recorded 24 cycles, 12 constrained Tirion selections and zero deterministic fallbacks. Processing took 1,079,549 ms and waiting took 20,520,630 ms. The sum is 6 hours and 179 ms, excluding setup and handoff. Most recorded time was waiting between probes. The services are synthetic loopback endpoints.
+> **Qualification Status (as of Dec 21, 2026):** Continuous single-process qualification run `continuous-20261221-061938` is **in progress** on frozen commit `e21f9a5852952557143a0569b92637567776eb1c` (expected completion ~5:55 PM IST). **No six-hour continuous completion claim is made for that run until it finishes and passes independent validation.**
 
-[Timing summary](evidence/rotating-six-hour-summary.json) · [Full run artifacts](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50649337917#artifacts) · [Recovery evidence](evidence/live-worker-recovery.json) · [Demo guide](docs/demo-script.md)
+[Morning Report Dashboard](dashboard/index.html) · [Independent Validator](scripts/validate-evidence.mjs) · [Demo Guide](docs/demo-script.md) · [Submission Draft](docs/submission-draft.md) · [Recovery Evidence](evidence/live-worker-recovery.json)
 
-An overnight API contract regression worker for a small order service. An Omega investigator probes the API, Tirion proposes a restricted repair, and a separate Omega verifier checks the HTTP response. The worker saves checkpoints and produces a morning report.
+---
 
-## Quick start
+## 1. Problem Statement
 
-Requires Node.js 22.18 or newer.
+Upstream HTTP APIs silently drift: a numeric field arrives as a string (`"37.25"`), a key is renamed (`total` → `amount`), or a payload gets wrapped in `{ "data": ... }`. Teams usually discover these breakages during morning triage or production outages — and naive "let an LLM rewrite the server overnight" loops are unsafe because unconstrained edits can corrupt business logic or mask real `503` outages.
 
-```sh
-npm ci
-npm test
-npm run demo -- demo-001 investigated
-npm run demo -- demo-001
-npm run report -- demo-001
+**API Drift Night Watch** solves this with a bounded, auditable overnight loop:
+- Detect contract drift against real loopback HTTP endpoints.
+- Restrict repairs to **explicitly declared JSON transformation policies** — never arbitrary code execution.
+- Verify every repair independently with a separate Omega verifier agent.
+- Persist atomic checkpoints after every phase so a `SIGKILL` crash resumes without duplicating or losing work.
+- Escalate ambiguous or upstream-failure responses to a **Human Review Queue** instead of guessing.
+
+---
+
+## 2. Practical Developer Use Case
+
+Suppose your backend integrates with four internal/partner services: `orders`, `products`, `users`, and `payments`. Overnight, a partner deploys a schema tweak:
+- `orders` renames `total` to `amount`.
+- `products` serializes `price` as `"37.25"`.
+- `users` wraps the payload inside `{ "data": { ... } }`.
+- `payments` returns HTTP `503 Unavailable`.
+
+Instead of waking up to silent `NaN` totals or broken dashboards, you open the **Morning Report Dashboard** and see:
+- Which drifts were safely auto-adapted and verified (`HTTP 200`, zero contract issues).
+- Whether **Tirion** selected the repair plan or a validated deterministic fallback was used.
+- Which responses were **healthy** and left untouched.
+- Which responses (`payments-unavailable`, `orders-ambiguous`) were **held for human review** because auto-repair would be unsafe.
+- Exact timestamps, processing vs. waiting time, restart history, and SHA-256 checksums.
+
+---
+
+## 3. Architecture
+
+```mermaid
+flowchart TD
+    A["Overnight Runner\n(scripts/run-continuous.mjs)"] --> B["Omega Investigator\nProbes loopback HTTP service"]
+    B --> C{"Contract Classifier\n(src/shift-scenarios.mjs)"}
+    C -->|"HTTP 200 & zero issues"| H["Record: healthy\nNo repair applied"]
+    C -->|"Non-200 or ambiguous aliases"| R["Human Review Queue\nEscalated safely"]
+    C -->|"Recoverable schema drift"| D["Policy-Bounded Planner\nValid JSON transform choices"]
+    D --> E["Tirion Selection\n(local llama.cpp model)"]
+    E -->|"Valid plan"| F["Contract Adapter\nApply transform"]
+    E -->|"Invalid twice + unique valid choice"| G["Deterministic Fallback\nRecorded explicitly"]
+    G --> F
+    F --> V["Separate Omega Verifier\nIndependent HTTP & schema check"]
+    V -->|"HTTP 200 & zero issues"| CP["Atomic Checkpoint\n(state.json + events.jsonl)"]
+    H --> CP
+    R --> CP
+    CP --> MR["Morning Report & Dashboard\n(dashboard/index.html)"]
+    CP -.->|"SIGKILL recovery"| B
+    CI["SonarQube Cloud CI\n(LCOV + Quality Gate)"] -.-> A
 ```
 
-The default demo uses Omega's scripted test provider and a deterministic baseline repair. Reusing an ID resumes the checkpoint. Tests kill a worker at a saved boundary and restart it.
+---
 
-## Rotating shift pilot
+## 4. Component Responsibilities
 
-```sh
-node scripts/rotating-shift.mjs
+| Component | Role in Night Watch | Evidence / Implementation |
+|---|---|---|
+| **Tirion** (`v0.5.0.983`) | Selects a constrained, schema- and policy-valid transformation plan from candidate choices (local model inference via `llama.cpp`, tools disabled for safety). In the earlier single-fixture flow, generates a strictly validated code proposal. | [`src/shift-planner.mjs`](src/shift-planner.mjs), [`evidence/rotating-model-selection.json`](evidence/rotating-model-selection.json) |
+| **Omega** (`1.5.0`) | Runs **two separate roles**: (1) **Investigator** probes the HTTP endpoint and reports contract violations; (2) **Verifier** independently re-checks the repaired response to confirm `HTTP 200` and zero issues. | [`src/shift-observer.mjs`](src/shift-observer.mjs), [`src/investigate.mjs`](src/investigate.mjs), [`src/verify.mjs`](src/verify.mjs) |
+| **SonarQube Cloud** | Enforces static analysis, security checks, and LCOV coverage gate on CI (`sonar.qualitygate.wait=true`). | [`sonar-project.properties`](sonar-project.properties), [`.github/workflows/quality.yml`](.github/workflows/quality.yml) |
+| **Independent Validator** | Read-only auditor verifying 14 qualification checks: elapsed time, monotonicity, event integrity, gaps, cycle/Tirion/fallback/restart reconciliation, commit SHA, SHA-256 checksums, and secret-leak scanning. | [`src/evidence-validator.mjs`](src/evidence-validator.mjs), [`scripts/validate-evidence.mjs`](scripts/validate-evidence.mjs) |
+
+---
+
+## 5. Before-and-After API Response Examples
+
+Real outputs recorded in [`evidence/rotating-model-selection.json`](evidence/rotating-model-selection.json) (all 3 repairs selected by Tirion):
+
+### Renamed field (`orders-renamed`)
+```json
+// Before (issues: ["Missing total"])
+{ "status": 200, "body": { "id": "O81", "amount": 15.5 } }
+
+// Approved plan applied by adapter
+{ "rename": { "amount": "total" } }
+
+// After (verified by Omega, issues: [])
+{ "status": 200, "body": { "id": "O81", "total": 15.5 } }
 ```
 
-The runner rotates orders, products, users and payments responses. It uses Omega to probe and verify repairs, a schema adapter to apply approved transformations, and a bounded Tirion selection step. If Tirion selects an invalid plan twice, the runner can use a unique schema-valid policy choice and records the fallback.
+### Numeric string (`products-numeric`)
+```json
+// Before (issues: ["Invalid type for price"])
+{ "status": 200, "body": { "sku": "P42", "price": "37.25" } }
 
-The [short live pilot](evidence/rotating-live-pilot.json) recorded 395169 ms of processing and 4999 ms of waiting. Three repairs passed, one response was healthy and two were queued for review. All three repairs used the deterministic fallback. The hosted pilot lasted about 400 seconds and does not establish a new six-hour result. [Hosted run](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50638054727).
+// Approved plan applied by adapter
+{ "number": ["price"] }
 
-## Schema-driven adapter prototype
-
-```sh
-node scripts/contract-adapter-demo.mjs
-node --test tests/contract-adapter.test.mjs
+// After (verified by Omega, issues: [])
+{ "status": 200, "body": { "sku": "P42", "price": 37.25 } }
 ```
 
-Tirion can propose a JSON transformation plan from a schema, policy and observed response. The adapter applies approved renames, envelope removal, numeric conversions and declared defaults. It preserves unrelated fields and rejects ambiguous operations. The [live result](evidence/live-contract-adapter.json) verifies one generated plan against three sets of values in the same response shape. [Hosted verification](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50634163223) passed.
+### Nested envelope (`users-nested`)
+```json
+// Before (issues: ["Missing id", "Missing name"])
+{ "status": 200, "body": { "data": { "id": "U19", "name": "Sam" } } }
 
-This prototype supports a limited flat-object JSON Schema subset. The earlier six-hour shift and worker recovery still use the original fixture and repair path. Integration of the schema adapter into the shift remains open.
+// Approved plan applied by adapter
+{ "unwrap": "data" }
 
-## Morning report dashboard
+// After (verified by Omega, issues: [])
+{ "status": 200, "body": { "id": "U19", "name": "Sam" } }
+```
 
-Generate the report from the committed evidence and open `dashboard/index.html` in a browser.
+---
+
+## 6. All Six Supported Scenarios
+
+Defined in [`src/shift-scenarios.mjs`](src/shift-scenarios.mjs) and rotated across continuous cycles:
+
+| # | Scenario | Service | Drift / Condition | Expected Action | Safety Policy |
+|---|---|---|---|---|---|
+| 1 | `orders-renamed` | `orders` | `total` sent as `amount` | `repair` (`rename`) | Only declared alias `amount → total` allowed |
+| 2 | `products-numeric` | `products` | `price` sent as `"37.25"` | `repair` (`number`) | Strict finite numeric conversion |
+| 3 | `users-nested` | `users` | Payload wrapped in `{ data: ... }` | `repair` (`unwrap`) | Only declared envelope `data` allowed |
+| 4 | `orders-healthy` | `orders` | Valid schema (`HTTP 200`) | `healthy` | No mutation performed |
+| 5 | `payments-unavailable` | `payments` | Upstream `HTTP 503` outage | `review` | Never fabricate data for outages |
+| 6 | `orders-ambiguous` | `orders` | Both `total: 7` and `amount: 8` present | `review` | Never guess between conflicting values |
+
+*(A separate earlier prototype in [`evidence/live-scenarios.json`](evidence/live-scenarios.json) also tested `missing-currency` default and `changed-status` `201 → 200` normalization.)*
+
+---
+
+## 7. Autonomous Repair Decision Process
+
+1. **Probe & Validate:** Omega Investigator fetches the synthetic loopback HTTP endpoint and checks status code + JSON Schema conformance.
+2. **Classify:** [`classify()`](src/shift-scenarios.mjs#L39-L47) routes the response deterministically:
+   - Non-expected HTTP status (e.g., `503`) → `review`.
+   - Multiple conflicting alias keys present (e.g., both `total` and `amount`) → `review`.
+   - Zero schema issues → `healthy`.
+   - Otherwise → `repair`.
+3. **Constrained Selection:** The planner enumerates only schema- and policy-valid transformation plans and asks Tirion to select one.
+4. **Validated Fallback:** If Tirion returns an invalid plan twice **and** a unique schema-valid choice exists, the runner applies the deterministic fallback and explicitly records `source: "deterministic-fallback"`.
+5. **Independent Verification:** A separate Omega Verifier probes the adapted output. If any issue remains, the cycle fails hard — no silent acceptance.
+
+---
+
+## 8. Human Review & Safety Boundaries
+
+- **No arbitrary code execution** in the rotating shift: repairs are declarative JSON plans (`rename`, `number`, `unwrap`), executed by [`src/contract-adapter.mjs`](src/contract-adapter.mjs).
+- **No outage masking:** `503` responses are immediately queued for human review.
+- **No silent conflict resolution:** When both `total` and `amount` appear with different values (`7` vs `8`), the worker refuses to pick one and escalates.
+- **Single-writer locks:** Both the shift runner and individual run checkpoints enforce atomic `writer.lock` directories to prevent concurrent state corruption.
+- **Credential-leak scanning:** The independent validator scans all evidence files for token/key patterns without echoing matched values.
+
+---
+
+## 9. Checkpoint & Recovery Architecture
+
+Every workflow phase (`created` → `investigated` → `repaired` → `verified` → `complete`) writes an atomic temp-file + `rename()` checkpoint alongside an append-only `events.jsonl` log:
+
+- On restart, the worker reads `state.json` and resumes strictly from the last committed phase — **never re-running completed investigation work**.
+- In the **live SIGKILL recovery evidence** ([`evidence/live-worker-recovery.json`](evidence/live-worker-recovery.json), [Actions run 50628748587](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50628748587)):
+  - `13:04:19.408Z` — Worker started (`PID 2450`)
+  - `13:04:45.905Z` — `checkpoint_confirmed` (`phase: "investigated"`)
+  - `13:04:45.915Z` — `worker_stopped` (`SIGKILL`)
+  - `13:04:45.918Z` — `worker_restarted` (`PID 2467`)
+  - `13:07:32.615Z` — `recovery_verified` (`phase: "complete"`, `HTTP 200`, `issues: []`, hash `84cc2b41…bb062`)
+
+---
+
+## 10. Execution Evidence
+
+| Evidence Artifact | Type | Status | Summary |
+|---|---|---|---|
+| `continuous-20261221-061938` | Single-process continuous run | **In progress** | Frozen commit `e21f9a5852952557143a0569b92637567776eb1c`; expected ~5:55 PM IST Dec 21, 2026. Not yet validated. |
+| [`evidence/rotating-model-selection.json`](evidence/rotating-model-selection.json) | Live rotating pilot | Verified (6 cycles) | 3/3 repairs selected by Tirion, 1 healthy, 2 review, 0 fallbacks ([Run 50648258097](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50648258097)). |
+| [`evidence/live-worker-recovery.json`](evidence/live-worker-recovery.json) | Live SIGKILL recovery | Verified | Killed at `investigated` checkpoint, resumed by new PID, verified `HTTP 200` ([Run 50628748587](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50628748587)). |
+| [`evidence/live-scenarios.json`](evidence/live-scenarios.json) | Live scenario suite | Verified | 5 verified migrations + 1 `503` escalation ([Run 50624429243](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50624429243)). |
+| [`evidence/rotating-six-hour-summary.json`](evidence/rotating-six-hour-summary.json) | Historical split run (2 × 3 h) | **Non-continuous** | 24 cycles, 12 Tirion selections, 0 fallbacks; **2 sequential segments** — rejected by validator as a single continuous run. |
+| [`evidence/six-hour-live-shift.json`](evidence/six-hour-live-shift.json) | Legacy split run (2 sessions) | **Non-continuous** | 22 cycles on single fixture with 39.64 s handoff — rejected by validator as a single continuous run. |
+| [`evidence/continuous-dec21-partial.json`](evidence/continuous-dec21-partial.json) | Partial snapshot | **Incomplete** | Disconnected at 97 cycles, no end event — rejected by validator. |
+| [SonarQube Cloud CI](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50568068374) | Main-branch quality gate | Passed (historical) | Passed at commit `701dd05` with **83.2%** coverage. Re-verification required after qualification merge. |
+
+---
+
+## 11. Dashboard Demonstration
+
+Build and open the offline-capable, zero-CDN Morning Report Dashboard:
 
 ```sh
 node scripts/build-morning-report.mjs
+# After a continuous run finishes, bind its evidence directory:
+node scripts/build-morning-report.mjs --continuous evidence/continuous/continuous-20261221-061938
 ```
 
-The dashboard shows the shift summary, cycle timeline, live scenario comparisons, recovery events and review queue. It uses recorded evidence from separate runs. Regenerate it after changing evidence. The included HTML works offline.
+The dashboard displays shift status & elapsed time, completed investigations, verified repairs, healthy responses, human review queue, Tirion vs. fallback bar, processing vs. waiting bar, service-level breakdown, recovery timeline, model restart history, quality gate status, evidence timestamps (UTC + IST), validator checks, and **one-click JSON / Markdown morning report downloads**.
 
-## Multiple response scenarios
+A manual-only GitHub Pages workflow is staged at [`.github/workflows/pages-preview.yml`](.github/workflows/pages-preview.yml) and intentionally **not enabled** for public deployment until qualification completes.
 
-```sh
-node scripts/multi-scenario.mjs
-node --test tests/scenarios.test.mjs
-```
+---
 
-This separate deterministic checkpoint probes real loopback HTTP responses for renamed fields, numeric strings, missing currency, nested data and an approved 201 status. It applies only declared migrations and independently checks the resulting HTTP response. An upstream 503 is escalated for review. The currency default and accepted status are explicit contract assumptions.
+## 12. Reproduction Instructions
 
-The [offline results](evidence/multi-scenario-offline.json) cover five repairs and one escalation. This suite does not use Tirion or Omega. The existing live shift still uses the original order fixture and its evidence remains unchanged.
-
-## Scenario agents
+Requires Node.js **>= 22.18.0**.
 
 ```sh
+# 1. Install dependencies & run unit tests (offline scripted Omega provider)
 npm ci
-node scripts/agent-scenarios.mjs
+npm test
+
+# 2. Run the independent read-only evidence validator
+node scripts/validate-evidence.mjs evidence/rotating-six-hour-summary.json
+node scripts/validate-evidence.mjs evidence/continuous-dec21-partial.json
+node scripts/validate-evidence.mjs evidence/continuous/<run-id> --expected-commit e21f9a5852952557143a0569b92637567776eb1c
+
+# 3. Rebuild the Morning Report Dashboard
+node scripts/build-morning-report.mjs
+
+# 4. Run an isolated scripted SIGKILL checkpoint recovery demo
+node scripts/recovery-demo.mjs
 ```
 
-The [verified live scenario results](evidence/live-scenarios.json) record five verified migrations and one escalation in [the hosted run](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50624429243). Approved HTTP status mapping is applied by the contract adapter before proposal validation. Tirion proposals must match the declared migration. The default run uses Omega's scripted provider with deterministic migrations. The [live scenario workflow](.github/workflows/scenario-live.yml) runs local Omega investigators and verifiers and requests JSON proposals from Tirion. Proposals must match the declared migration before verification. Unsupported upstream errors are escalated. To run locally, configure the tools as below and use `bash scripts/run-scenarios-live.sh`.
-
-## Local live run
-
-Install Tirion and llama.cpp separately. Supply absolute paths to the executables and a tool-capable GGUF model. The earlier single-task run used [Qwen3-4B-Instruct-2507 Q4_K_M](https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF), SHA-256 `2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e`. Verify the model checksum before use.
+For full live model execution (requires separately installed `llama-server`, checksum-verified GGUF model, and `tirion` binary):
 
 ```sh
 export LLAMA_SERVER=/absolute/path/to/llama-server
 export MODEL_FILE=/absolute/path/to/model.gguf
 export TIRION_BIN=/absolute/path/to/tirion
-bash scripts/run-local-live.sh live-001
-```
-
-The model binds to loopback port 8081. CPU inference may take many minutes. Tirion receives a tightly specified proposal request with tools disabled. A fixture-specific validator rejects any unexpected source shape. This is a narrow demonstration and does not support arbitrary repairs.
-
-## Unattended shift
-
-```sh
-bash scripts/run-night-shift-live.sh night-shift
-```
-
-This starts the local model and runs fresh, verified cycles at intervals for at least six hours of measured process time. Each cycle uses two Omega agents and Tirion. The shift writes `runs/shifts/night-shift/state.json` and `events.jsonl`. Individual runs retain their checkpoints and logs under `runs/`. Stop with Ctrl+C and rerun the same command to resume. Downtime is excluded. A failed cycle stops the shift and retains the pending ID for inspection and retry.
-
-After an unclean kill, inspect the process and remove `runs/shifts/night-shift/writer.lock` only after confirming no writer is running. Keep local logs, model files and `.nightshift-private/` private. A completed shift is only a candidate for the event evidence requirement. Review timestamps and logs, and retain the actual live evidence.
-
-## Hosted shift
-
-The manually dispatchable Hosted live night shift workflow runs on standard GitHub-hosted Linux runners. It uses checksum-verified local tools and a local model. The first job pauses after approximately five hours of active time and transfers a checkpoint to a second job. The second job resumes until six active hours have elapsed. The handoff is recorded in the session log and downtime is excluded. The final artifact contains the validated cycle logs and shift state. A failed live cycle stops the workflow; inspect its logs before starting a new run. The workflow can also be started by changing `.github/night-shift-request.txt` on main. Hosted execution requires network access for the pinned downloads and sufficient runner disk and memory.
-
-## Live process recovery
-
-The [live recovery evidence](evidence/live-worker-recovery.json) records a worker killed with SIGKILL after the investigation checkpoint was saved. A new worker resumed, used Tirion for the repair and completed Omega verification with HTTP 200 and no contract issues. The [hosted run](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50628748587) includes the control and workflow timestamps.
-
-```sh
-node scripts/recovery-demo.mjs
 bash scripts/run-recovery-live.sh
 ```
 
-The first command uses scripted agents. The second requires the local tools configured above. Termination is deliberately triggered at the saved checkpoint to make recovery reproducible.
+---
 
-## Quality gate
+## 13. Honest Limitations
 
-The GitHub Actions workflow runs tests, collects LCOV coverage, and waits for the SonarQube Cloud quality gate. The repository is linked to the [SonarQube Cloud project](https://sonarcloud.io/project/overview?id=arunkumar0398_api-drift-night-watch). CI analysis uses the default Sonar way gate and requires this GitHub repository secret.
+- **Synthetic loopback endpoints:** All services (`orders`, `products`, `users`, `payments`) are local synthetic HTTP servers, not external production APIs.
+- **Constrained plan selection:** Tirion chooses from a bounded set of schema- and policy-approved JSON transforms (`rename`, `number`, `unwrap`) rather than synthesizing arbitrary patches.
+- **Flat-object schema subset:** Deeply nested arrays, polymorphic unions, and multi-step migrations are out of scope for the current adapter.
+- **CPU inference latency:** Local quantized model inference takes tens of seconds per repair cycle on CPU runners; wait intervals account for a substantial portion of long-shift wall time.
+- **Single-writer architecture:** Concurrent writers to the same shift ID or run ID are rejected by design; stale lock cleanup after an abrupt kill requires confirming no writer process is active.
+- **Historical vs. continuous qualification:** Earlier 6-hour runs used 2 sequential jobs/sessions and are explicitly excluded from single-run continuous qualification by the independent validator.
 
-- Secret `SONAR_TOKEN` with analysis permission
+---
 
-The workflow fails if the token is missing. Automatic analysis must be off while CI-based analysis runs. Confirm the gate for the main-branch commit in SonarQube Cloud. Do not weaken the event gate.
-
-## Evidence and limitations
-
-`evidence/live-run-report.json` records the earlier single-task live run with one Omega investigator and a constrained Tirion proposal. `evidence/tirion-proposal.mjs` is its accepted output. The full session export remains private. Earlier offline evidence is also in `evidence/`.
-
-The second Omega agent and shift runner were added after the earlier live run. A successful two-agent local pilot is recorded in [evidence/two-agent-live-pilot.json](evidence/two-agent-live-pilot.json). The [hosted live shift evidence](evidence/six-hour-live-shift.json) records 6 hours of active process time and 22 verified cycles. The run used two sessions with a 39.64-second checkpoint handoff, excluded from active time. Each cycle used the same order fixture and accepted repair hash. See the [successful hosted workflow](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50587609223) and its downloadable evidence artifact. This is a narrow repeated-fixture demonstration. The SonarQube Cloud gate passed on main at [commit 701dd05](https://github.com/arunkumar0398/api-drift-night-watch/commit/701dd052e668379da47eb0592a18b348a814afd1) in [this CI run](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50568068374). SonarQube reported 83.2% overall coverage. The runner supports one writer per shift and per run ID. State and event writes are separate, so inspect logs after an abrupt crash.
-
-## Night Shift submission
-
-The [event rules](https://www.wemakedevs.org/hackathons/nightshift/rules) require a public licensed repository, Tirion and Omega usage, a passing main-branch SonarQube Cloud gate, a genuine six-hour unattended log, a demo of at most three minutes showing the stop and restart, and feedback. The deadline is December 23, 2026, 11:59 PM IST. This repository has not been submitted.
-
-## References
-
-- [Omega local models](https://docs.futureagi.com/docs/omega/how-to/models/use-a-local-model)
-- [Tirion local models](https://www.tirioncode.com/reference/models/local-and-offline/)
-- [SonarQube Cloud GitHub integration](https://docs.sonarsource.com/sonarqube-cloud/discovering-sonarcloud/integration-with-devops-platforms/github)
-
-MIT license.
-
-## Rotating live shift
-
-The rotating pilot covers renamed fields, numeric conversion, nested responses, healthy responses and cases requiring review. The planner offers schema- and policy-validated choices to Tirion. Selection is constrained and some cases have only one valid choice. The [live pilot evidence](evidence/rotating-model-selection.json) records the actual model and fallback sources. [Hosted pilot](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50648258097).
-
-The long rotating workflow runs two sequential three-hour segments on hosted runners. Each segment records processing and waiting time separately, plus cycle decisions and source. The runner handoff and setup are excluded. Download both artifacts from the workflow to verify the combined duration. This remains a synthetic service demonstration.
+Licensed under the [MIT License](LICENSE).
