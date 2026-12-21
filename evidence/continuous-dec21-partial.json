@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "f36f02da880d70d962aa8d05a37b56451bfb0d43",
+  "runId": "continuous-dec21-d",
+  "startedAt": "2026-12-21T03:06:57.728Z",
+  "targetMs": 21660000,
+  "lastObserved": {
+    "status": "running",
+    "cycles": 97,
+    "processingMs": 3109545,
+    "waitingMs": 971259,
+    "tirionSelections": 49
+  },
+  "endAt": null,
+  "completionVerified": false,
+  "reason": "Execution environment disconnected after the last observed snapshot. No end event was retrieved.",
+  "runtime": {
+    "model": "Qwen3-1.7B Q4_K_M",
+    "sha256": "72c5c3cb38fa32d5256e2fe30d03e7a64c6c79e668ad84057e3bd66e250b24fb",
+    "llamaBuild": "b13465",
+    "reasoning": "off",
+    "intervalMs": 10000
+  }
+}
