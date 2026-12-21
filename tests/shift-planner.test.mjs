@@ -54,3 +54,21 @@ test('scripted Omega observer probes and rejects non-loopback models', async () 
     else process.env.OMEGA_MODEL_BASE_URL = previous;
   }
 });
+
+test('a failed Tirion process is retried and recorded as a fallback', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'planner-failure-'));
+  const executable = join(dir, 'tirion');
+  const previous = process.env.TIRION_BIN;
+  try {
+    await writeFile(executable, '#!/usr/bin/env node\\nprocess.exit(1);\\n');
+    await chmod(executable, 0o755);
+    process.env.TIRION_BIN = executable;
+    const item = cases[0];
+    assert.deepEqual(await selectShiftPlan(item.response, item.schema, item.policy),
+      { plan: { rename: { amount: 'total' } }, source: 'deterministic-fallback' });
+  } finally {
+    if (previous === undefined) delete process.env.TIRION_BIN;
+    else process.env.TIRION_BIN = previous;
+    await rm(dir, { recursive: true, force: true });
+  }
+});

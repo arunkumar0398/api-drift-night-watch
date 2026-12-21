@@ -34,25 +34,30 @@ export async function selectShiftPlan(response, schema, policy) {
     JSON.stringify(choices.map((plan, choice) => ({ choice, plan })));
   let feedback = '';
   for (let attempt = 0; attempt < 2; attempt++) {
-    const output = await new Promise((resolve, reject) => {
+    let output = '';
+    try {
+      output = await new Promise((resolve, reject) => {
       const child = spawn(process.env.TIRION_BIN || 'tirion', ['--prompt', prompt + feedback,
         '--prompt-permission-mode', 'fail-on-ask', '--instructions-file',
         fileURLToPath(new URL('./adapter-tirion-instructions.txt', import.meta.url)),
         '--deny-tool', '*', '--no-subagents', '--max-model-requests', '1'], { stdio: ['ignore', 'pipe', 'pipe'] });
       let stdout = '';
       child.stdout.on('data', chunk => { stdout = (stdout + chunk).slice(-16000); });
-      child.stderr.resume();
+      let stderr = '';
+      child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-2000); });
       const timer = setTimeout(() => child.kill('SIGKILL'), 600000);
       child.once('error', error => { clearTimeout(timer); reject(error); });
-      child.once('close', code => { clearTimeout(timer); code === 0 ? resolve(stdout) : reject(new Error('Tirion failed')); });
-    });
-    try {
+      child.once('close', (code, signal) => {
+        clearTimeout(timer);
+        code === 0 ? resolve(stdout) : reject(new Error('Tirion failed (' + (signal || code) + '): ' + stderr));
+      });
+      });
       const selection = JSON.parse(output.trim());
       if (!Number.isInteger(selection.choice) || !choices[selection.choice]) throw new Error('Invalid selection');
       const plan = choices[selection.choice];
       applyAdapterPlan(response, schema, policy, plan);
       return { plan, source: 'tirion' };
-    } catch (error) { console.error('Rejected selection:', output.slice(0, 500), error.message); feedback = ' Previous selection failed: ' + error.message + '. Choose a valid index.'; }
+    } catch (error) { console.error('Rejected selection:', output.slice(0, 500), error.message.slice(0, 2200)); feedback = ' Previous selection failed. Return only a valid JSON choice.'; }
   }
   // A single policy-approved plan can be applied without model selection.
   // Record this fallback so the report distinguishes it from Tirion decisions.
