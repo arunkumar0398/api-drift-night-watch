@@ -1,5 +1,11 @@
 # API Drift Night Watch
 
+## Latest overnight result
+
+The [rotating live workflow](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50649337917) completed two sequential three-hour segments. It recorded 24 cycles, 12 constrained Tirion selections and zero deterministic fallbacks. Processing took 1,079,549 ms and waiting took 20,520,630 ms. The sum is 6 hours and 179 ms, excluding setup and handoff. Most recorded time was waiting between probes. The services are synthetic loopback endpoints.
+
+[Timing summary](evidence/rotating-six-hour-summary.json) · [Full run artifacts](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50649337917#artifacts) · [Recovery evidence](evidence/live-worker-recovery.json) · [Demo guide](docs/demo-script.md)
+
 An overnight API contract regression worker for a small order service. An Omega investigator probes the API, Tirion proposes a restricted repair, and a separate Omega verifier checks the HTTP response. The worker saves checkpoints and produces a morning report.
 
 ## Quick start

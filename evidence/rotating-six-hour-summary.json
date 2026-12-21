@@ -1,0 +1,33 @@
+{
+  "workflow": "https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50649337917",
+  "conclusion": "success",
+  "source": "GitHub Actions job log summaries",
+  "segments": [
+    {
+      "segment": 1,
+      "jobId": 156287113226,
+      "cycles": 12,
+      "processingMs": 451144,
+      "waitingMs": 10348946,
+      "model": 6,
+      "fallback": 0
+    },
+    {
+      "segment": 2,
+      "jobId": 156347660821,
+      "cycles": 12,
+      "processingMs": 628405,
+      "waitingMs": 10171684,
+      "model": 6,
+      "fallback": 0
+    }
+  ],
+  "totals": {
+    "cycles": 24,
+    "processingMs": 1079549,
+    "waitingMs": 20520630,
+    "model": 12,
+    "fallback": 0
+  },
+  "qualification": "Two sequential hosted segments. Processing and waiting are recorded separately. Setup and handoff excluded. Model count represents constrained Tirion selection; scenarios use synthetic loopback services. Full cycle details are in the workflow artifacts."
+}
