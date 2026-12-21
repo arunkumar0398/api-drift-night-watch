@@ -60,7 +60,7 @@ test('a failed Tirion process is retried and recorded as a fallback', async () =
   const executable = join(dir, 'tirion');
   const previous = process.env.TIRION_BIN;
   try {
-    await writeFile(executable, '#!/usr/bin/env node\\nprocess.exit(1);\\n');
+    await writeFile(executable, '#!/usr/bin/env node\nprocess.exit(1);\n');
     await chmod(executable, 0o755);
     process.env.TIRION_BIN = executable;
     const item = cases[0];
