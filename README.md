@@ -1,10 +1,17 @@
 # API Drift Night Watch
 
-**An autonomous, crash-recoverable API contract watchtower that detects upstream response drift overnight, applies only policy-approved repairs, independently verifies HTTP responses, and hands developers a morning report.**
+**API Drift Night Watch investigates API contract changes, applies policy-approved response transformations, independently verifies repairs and produces an evidence-backed morning report.**
 
-> **Qualification Status (as of Dec 21, 2026):** Continuous single-process qualification run `continuous-20261221-061938` is **in progress** on frozen commit `e21f9a5852952557143a0569b92637567776eb1c` (expected completion ~5:55 PM IST). **No six-hour continuous completion claim is made for that run until it finishes and passes independent validation.**
+> **Qualification Status (Dec 21, 2026):** Continuous single-process qualification run `continuous-20261221-061938` is **in progress** on frozen commit `e21f9a5852952557143a0569b92637567776eb1c` (expected completion ~5:55 PM IST). **No six-hour continuous completion claim is made until it finishes and passes independent validation.**
 
-[Morning Report Dashboard](dashboard/index.html) · [Independent Validator](scripts/validate-evidence.mjs) · [Demo Guide](docs/demo-script.md) · [Submission Draft](docs/submission-draft.md) · [Recovery Evidence](evidence/live-worker-recovery.json)
+[Morning Report Dashboard](dashboard/index.html) · [Independent Validator](scripts/validate-evidence.mjs) · [Demo Guide](docs/demo-script.md) · [Submission Draft](docs/submission-draft.md) · [Judge Review](docs/judge-review.md)
+
+### Scope Distinctions (Read First)
+- **Original order fixture recovery workflow** (`src/workflow.mjs`, `evidence/live-worker-recovery.json`): single order fixture demonstrating live `SIGKILL` recovery (`PID 2450 → SIGKILL → PID 2467`). **This does not by itself prove identical `SIGKILL` recovery behavior for every rotating workflow.**
+- **Rotating schema-driven monitoring workflow** (`src/rotating-shift.mjs`, `src/shift-scenarios.mjs`): rotates 6 scenarios across 4 synthetic loopback services (`orders`, `products`, `users`, `payments`) with atomic cycle checkpoints.
+- **Constrained Tirion selection** vs. **Tirion-assisted development**: at runtime, Tirion selects only among declared JSON transform plans (`rename`, `number`, `unwrap`) with tools disabled; separately, Tirion assisted with project development.
+- **Deterministic fallback**: triggered only after two invalid Tirion attempts when a unique schema-valid choice exists, and explicitly recorded as `source: "deterministic-fallback"`.
+- **Synthetic loopback upstream services**: all monitored endpoints are local test servers, not external production APIs.
 
 ---
 

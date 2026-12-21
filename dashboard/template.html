@@ -7,29 +7,29 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1722'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%2368dfd4' stroke-width='3'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #0f1722;
-    --surface: #182332;
-    --surface-2: #202e41;
-    --border: #314257;
-    --text: #e8eef7;
-    --muted: #9eb1c8;
+    --bg: #0e1520;
+    --surface: #162030;
+    --surface-2: #1d2a3e;
+    --border: #2e3f55;
+    --text: #eef3fa;
+    --muted: #a8b9ce;
     --accent: #68dfd4;
-    --accent-2: #72b4ff;
+    --accent-2: #76b6ff;
     --ok: #3bd19a;
-    --ok-bg: #173d33;
+    --ok-bg: #143a30;
     --warn: #f5c869;
-    --warn-bg: #45351a;
-    --bad: #ff7c7c;
-    --bad-bg: #462025;
+    --warn-bg: #423217;
+    --bad: #ff8282;
+    --bad-bg: #451e23;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   }
-  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
+  main { max-width: 1200px; margin: 0 auto; padding: 28px 22px 72px; }
   header {
     display: flex;
     justify-content: space-between;
@@ -37,131 +37,138 @@
     gap: 16px;
     flex-wrap: wrap;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 20px;
+    padding-bottom: 18px;
   }
   h1, h2, h3, p { margin: 0 0 8px; }
-  h1 { font-size: clamp(26px, 4.2vw, 40px); letter-spacing: -0.03em; }
-  h2 { font-size: 19px; letter-spacing: -0.01em; margin-bottom: 10px; }
+  h1 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.03em; line-height: 1.15; }
+  h2 { font-size: 21px; letter-spacing: -0.01em; margin-bottom: 10px; }
+  h3 { font-size: 16px; }
   .eyebrow {
     color: var(--accent);
     letter-spacing: 0.14em;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
+    margin-bottom: 4px;
   }
-  .muted, small { color: var(--muted); }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .muted, small { color: var(--muted); font-size: 14px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
   .badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     border-radius: 999px;
-    padding: 3px 11px;
+    padding: 4px 12px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
-  .badge.complete, .badge.valid, .badge.ok, .badge.passed-historical { background: var(--ok-bg); color: #96f2cc; border: 1px solid #2a6e59; }
-  .badge.incomplete, .badge.running, .badge.review, .badge.warn { background: var(--warn-bg); color: #ffe09a; border: 1px solid #755823; }
-  .badge.failed, .badge.invalid, .badge.bad { background: var(--bad-bg); color: #ffb3b3; border: 1px solid #7a313a; }
-  .badge.info { background: #1c3148; color: #b7d7ff; border: 1px solid #355880; }
+  .badge.complete, .badge.valid, .badge.ok { background: var(--ok-bg); color: #9af4cf; border: 1px solid #2b735d; }
+  .badge.incomplete, .badge.running, .badge.review, .badge.warn { background: var(--warn-bg); color: #ffe29f; border: 1px solid #795c24; }
+  .badge.failed, .badge.invalid, .badge.bad { background: var(--bad-bg); color: #ffb8b8; border: 1px solid #7e333c; }
+  .badge.info { background: #1a2f46; color: #bedbff; border: 1px solid #355880; }
   .banner {
     margin-top: 16px;
-    padding: 12px 16px;
+    padding: 13px 16px;
     border-radius: 10px;
-    border: 1px solid #6e5423;
-    background: #2b2316;
-    color: #ffe2a6;
-    font-size: 14px;
+    border: 1px solid #705623;
+    background: #282014;
+    color: #ffe5ad;
+    font-size: 15px;
   }
   .toolbar {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     align-items: center;
-    margin: 18px 0 6px;
+    margin: 16px 0 8px;
   }
   .toolbar .spacer { flex: 1; }
-  button, a.btn {
+  button {
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text);
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 7px 12px;
+    padding: 8px 13px;
     cursor: pointer;
-    text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
-  button:hover, a.btn:hover { border-color: var(--accent); }
+  button:hover { border-color: var(--accent); }
   button[aria-pressed="true"] {
-    background: #1a3740;
+    background: #17363f;
     border-color: var(--accent);
     color: var(--accent);
     font-weight: 600;
   }
-  button:focus-visible, a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
     gap: 12px;
     margin: 16px 0;
   }
-  .card, section {
+  .card, section, details.panel {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 16px;
+    padding: 18px;
     min-width: 0;
   }
-  section { margin-top: 16px; }
-  .metric { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  section, details.panel { margin-top: 16px; }
+  details.panel summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 17px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.panel summary::-webkit-details-marker { display: none; }
+  details.panel summary::after { content: "+ Expand"; font-size: 13px; color: var(--accent); font-weight: 600; }
+  details.panel[open] summary::after { content: "− Collapse"; }
+  details.panel[open] summary { margin-bottom: 14px; }
+  .metric { font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1.15; margin-bottom: 4px; }
   .metric.na { color: var(--muted); font-size: 22px; }
+  .kpi-label { font-size: 14px; font-weight: 600; color: var(--text); }
   .two-col {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 16px;
     margin-top: 16px;
   }
   .two-col > section { margin-top: 0; min-width: 0; }
   .bar-track {
     width: 100%;
-    height: 14px;
+    height: 16px;
     border-radius: 999px;
-    background: #0d141f;
+    background: #0c121b;
     border: 1px solid var(--border);
     overflow: hidden;
     display: flex;
-    margin: 10px 0 8px;
+    margin: 12px 0 8px;
   }
-  .bar-seg { height: 100%; transition: width 0.25s ease; }
+  .bar-seg { height: 100%; }
   .seg-tirion { background: var(--accent); }
   .seg-fallback { background: var(--warn); }
   .seg-proc { background: var(--accent-2); }
-  .seg-wait { background: #3f5878; }
-  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
-  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .seg-wait { background: #415b7d; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  @media (max-width: 640px) {
-    main { padding: 18px 14px 48px; }
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .metric { font-size: 22px; }
-    .two-col { grid-template-columns: minmax(0, 1fr); }
-    .toolbar .spacer { display: none; }
-    pre { overflow-x: auto; word-break: break-all; }
-  }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #263547; vertical-align: top; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #263547; vertical-align: top; }
   th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
   tr:last-child td { border-bottom: 0; }
-  .timeline { list-style: none; padding: 0; margin: 10px 0 0; }
+  .timeline { list-style: none; padding: 0; margin: 12px 0 0; }
   .timeline li {
     position: relative;
-    padding: 8px 10px 8px 22px;
+    padding: 8px 10px 8px 24px;
     border-left: 2px solid var(--border);
     margin-left: 6px;
   }
@@ -178,39 +185,48 @@
   }
   .timeline li.sigkill::before { background: var(--bad); }
   .timeline li.verified::before { background: var(--ok); }
-  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 10px; }
   pre {
     margin: 6px 0 0;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    background: #0d141f;
+    background: #0c121b;
     border: 1px solid #27374b;
-    padding: 12px;
+    padding: 13px;
     border-radius: 8px;
-    font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  a { color: #82cfff; }
-  .empty { color: var(--muted); font-style: italic; padding: 8px 0; }
-  .scenario-list { display: grid; gap: 8px; margin: 10px 0; }
+  a { color: #87d2ff; }
+  .empty { color: var(--muted); font-style: italic; padding: 6px 0; font-size: 14px; }
+  .scenario-list { display: grid; gap: 8px; margin: 10px 0 14px; }
   .scenario-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    padding: 9px 12px;
+    padding: 10px 12px;
     background: var(--surface-2);
     border-radius: 8px;
   }
-  footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  footer { margin-top: 26px; font-size: 13px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) {
+    main { padding: 18px 14px 48px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric { font-size: 24px; }
+    .two-col { grid-template-columns: minmax(0, 1fr); }
+    .toolbar .spacer { display: none; }
+    pre { overflow-x: auto; word-break: break-all; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <header>
+  <!-- 1. Qualification status -->
+  <header id="sec-overview">
     <div>
       <p class="eyebrow">API Drift Night Watch</p>
-      <h1>Morning Report Dashboard</h1>
-      <p class="muted" id="subtitle">Evidence-driven monitoring · Zero fabricated metrics</p>
+      <h1>Morning Report</h1>
+      <p class="muted">Overnight contract monitoring · Verified repairs &amp; review escalations</p>
     </div>
     <div id="status-area"></div>
   </header>
@@ -218,72 +234,74 @@
   <div id="state-banner" class="banner" hidden></div>
 
   <div class="toolbar">
-    <span class="muted" style="font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Evidence dataset:</span>
+    <span class="muted" style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Dataset:</span>
     <div id="dataset-tabs" style="display:flex;gap:6px;flex-wrap:wrap"></div>
     <span class="spacer"></span>
-    <button id="dl-json" type="button">Download JSON report</button>
-    <button id="dl-md" type="button">Download Markdown report</button>
+    <button id="dl-json" type="button">Download JSON</button>
+    <button id="dl-md" type="button">Download Markdown</button>
   </div>
 
+  <!-- 2. Verified repair and investigation metrics -->
   <div class="kpi-grid" id="kpis"></div>
 
-  <section id="meta-section">
-    <h2>Evidence Timestamps &amp; Run Metadata</h2>
-    <div id="meta-grid" class="table-wrap"></div>
-  </section>
-
-  <div class="two-col">
-    <section>
-      <h2>Tirion vs Deterministic Fallback</h2>
-      <div id="source-breakdown"></div>
-    </section>
-    <section>
-      <h2>Processing vs Waiting Time</h2>
-      <div id="time-breakdown"></div>
-    </section>
-  </div>
-
-  <section>
-    <h2>Service-Level Breakdown</h2>
-    <div id="service-table" class="table-wrap"></div>
-  </section>
-
-  <div class="two-col">
-    <section>
-      <h2>Human Review Queue</h2>
-      <div id="review-queue"></div>
-    </section>
-    <section>
-      <h2>Model Restart History</h2>
-      <div id="model-restarts"></div>
-    </section>
-  </div>
-
-  <section>
-    <h2>API Scenarios (Before &amp; After)</h2>
-    <p class="muted">Select any scenario to inspect the observed drift, verification payload, and outcome.</p>
+  <!-- 3. Before-and-after API contract comparison -->
+  <section id="sec-scenarios">
+    <h2>API Contract Repairs (Before &amp; After)</h2>
+    <p class="muted">Select a recorded scenario to compare the drifted payload against the independently verified response.</p>
     <div class="toolbar" id="scenario-filters" style="margin:8px 0"></div>
     <div class="scenario-list" id="scenario-list"></div>
     <div id="scenario-detail" aria-live="polite"></div>
   </section>
 
-  <div class="two-col">
+  <!-- 4. Human review queue -->
+  <section id="sec-review">
+    <h2>Human Review Queue</h2>
+    <p class="muted">Outages and ambiguous alias conflicts are held for manual review instead of auto-repaired.</p>
+    <div id="review-queue"></div>
+  </section>
+
+  <!-- 5. Processing vs waiting & Tirion vs fallback -->
+  <div class="two-col" id="sec-metrics">
     <section>
-      <h2>Worker Recovery Timeline (SIGKILL)</h2>
-      <p class="muted">Recorded live process termination at the saved investigation checkpoint.</p>
-      <ul class="timeline" id="recovery-timeline"></ul>
-      <div id="recovery-verification"></div>
+      <h2>Processing vs Waiting Time</h2>
+      <div id="time-breakdown"></div>
     </section>
     <section>
-      <h2>Quality Gate &amp; Independent Validation</h2>
-      <div id="quality-gate" class="table-wrap"></div>
-      <h3 style="margin-top:16px;font-size:15px">Validator Checks on Committed Evidence</h3>
-      <div id="validator-table" class="table-wrap"></div>
+      <h2>Tirion vs Deterministic Fallback</h2>
+      <div id="source-breakdown"></div>
     </section>
   </div>
 
+  <!-- 6. SIGKILL recovery timeline -->
+  <section id="sec-recovery">
+    <h2>SIGKILL Worker Recovery Timeline</h2>
+    <p class="muted">Recorded live process termination on the original order fixture workflow (<code>evidence/live-worker-recovery.json</code>).</p>
+    <ul class="timeline" id="recovery-timeline"></ul>
+    <div id="recovery-verification"></div>
+  </section>
+
+  <!-- 7. Evidence validation & SonarQube quality gate -->
+  <section id="sec-validation">
+    <h2>Independent Evidence Validation</h2>
+    <p class="muted">Read-only 14-check audit across committed evidence artifacts.</p>
+    <div id="validator-table" class="table-wrap"></div>
+    <h3 style="margin-top:20px">SonarQube Cloud Quality Gate</h3>
+    <div id="quality-gate" class="table-wrap"></div>
+  </section>
+
+  <!-- 8. Technical metadata & secondary breakdown (expandable) -->
+  <details class="panel" id="sec-metadata">
+    <summary>Technical Metadata, Service Breakdown &amp; Restart History</summary>
+    <h3>Run Metadata &amp; Timestamps</h3>
+    <div id="meta-grid" class="table-wrap"></div>
+    <h3 style="margin-top:18px">Service-Level Breakdown</h3>
+    <div id="service-table" class="table-wrap"></div>
+    <h3 style="margin-top:18px">Model Server Restart History</h3>
+    <div id="model-restarts"></div>
+  </details>
+
   <footer>
-    Built strictly from repository evidence files. Missing fields are displayed as Unavailable.
+    Built from committed repository evidence. Unavailable fields indicate data not present in the selected artifact.
     Generated <span id="generated-at"></span>.
   </footer>
 </main>
@@ -319,16 +337,16 @@ const fmtUtc = iso => {
 el('generated-at').textContent = fmtUtc(REPORT.generatedAt);
 
 const datasetKeys = [
-  ['continuous', 'Continuous Run / Snapshot'],
+  ['continuous', 'Continuous Snapshot'],
   ['pilot', 'Rotating Pilot (6 cycles)'],
-  ['rotatingSplit', '2-Segment Rotating (Split)'],
-  ['legacyShift', 'Legacy 2-Session Shift']
+  ['rotatingSplit', '2-Segment Split'],
+  ['legacyShift', 'Legacy 2-Session']
 ].filter(([k]) => Boolean(REPORT.datasets?.[k]));
 
 let activeKey = datasetKeys[0]?.[0] || 'pilot';
 
 function buildMarkdownReport(ds) {
-  const lines = [
+  return [
     '# API Drift Night Watch — Morning Report',
     '',
     `- Dataset: ${ds.sourceLabel}`,
@@ -347,11 +365,8 @@ function buildMarkdownReport(ds) {
     `- Processing time: ${fmtExactMs(ds.processingMs)}`,
     `- Waiting time: ${fmtExactMs(ds.waitingMs)}`,
     `- Model restarts: ${Array.isArray(ds.restarts) ? ds.restarts.length : 'Unavailable'}`,
-    '',
-    'Generated from real repository evidence. Missing values are marked Unavailable.',
     ''
-  ];
-  return lines.join('\n');
+  ].join('\n');
 }
 
 function triggerDownload(filename, content, mime) {
@@ -384,7 +399,6 @@ function renderDataset(key) {
     btn.setAttribute('aria-pressed', String(btn.dataset.key === key));
   }
 
-  // Header status badge
   const statusArea = el('status-area');
   statusArea.replaceChildren();
   const statusClass = ['complete', 'running', 'incomplete', 'failed'].includes(ds.status) ? ds.status : 'info';
@@ -392,123 +406,31 @@ function renderDataset(key) {
   if (ds.isContinuousSingleRun && ds.status === 'complete') {
     statusArea.append(' ', h('span', 'Single Continuous', 'badge ok'));
   } else if (!ds.isContinuousSingleRun) {
-    statusArea.append(' ', h('span', 'Non-qualifying / Historical', 'badge info'));
+    statusArea.append(' ', h('span', 'Historical / Non-qualifying', 'badge info'));
   }
 
-  // Banner for incomplete / running / failed / split states
   const banner = el('state-banner');
   if (ds.status === 'incomplete' || ds.status === 'running' || ds.status === 'failed' || ds.note) {
     banner.hidden = false;
-    banner.textContent = (ds.status === 'incomplete' ? 'Incomplete evidence — do not treat as proof of six continuous hours. ' : '') + (ds.note || '');
+    banner.textContent = (ds.status === 'incomplete' ? 'Incomplete run — does not satisfy six continuous hours. ' : '') + (ds.note || '');
   } else {
     banner.hidden = true;
   }
 
-  // KPI cards
   const kpis = el('kpis');
   kpis.replaceChildren();
   const cards = [
-    [ds.elapsedMs !== null ? fmtMs(ds.elapsedMs) : 'Unavailable', 'Elapsed Time', ds.elapsedMs !== null ? fmtExactMs(ds.elapsedMs) : 'End event not recorded'],
-    [ds.completedCycles !== null ? String(ds.completedCycles) : 'Unavailable', 'Completed Investigations', ds.sourceLabel],
-    [ds.verifiedRepairs !== null ? String(ds.verifiedRepairs) : 'Unavailable', 'Verified Repairs', 'HTTP 200 & zero issues'],
-    [ds.healthyResponses !== null ? String(ds.healthyResponses) : 'Unavailable', 'Healthy Responses', 'No repair required'],
-    [ds.reviewQueue !== null ? String(ds.reviewQueue) : 'Unavailable', 'Human Review Queue', 'Escalated safely'],
-    [ds.tirionSelections !== null ? String(ds.tirionSelections) : 'Unavailable', 'Tirion Selections', 'Constrained plan choice']
+    [ds.verifiedRepairs !== null ? String(ds.verifiedRepairs) : '—', 'Verified Repairs', 'HTTP 200 & zero issues'],
+    [ds.completedCycles !== null ? String(ds.completedCycles) : '—', 'Investigations', ds.sourceLabel],
+    [ds.elapsedMs !== null ? fmtMs(ds.elapsedMs) : '—', 'Elapsed Time', ds.elapsedMs !== null ? fmtExactMs(ds.elapsedMs) : 'End event pending'],
+    [ds.tirionSelections !== null ? String(ds.tirionSelections) : '—', 'Tirion Selections', 'Constrained plan choice'],
+    [ds.healthyResponses !== null ? String(ds.healthyResponses) : '—', 'Healthy Responses', 'Unmodified'],
+    [ds.reviewQueue !== null ? String(ds.reviewQueue) : '—', 'Review Queue', 'Escalated safely']
   ];
   for (const [val, label, sub] of cards) {
     const c = h('div', undefined, 'card');
-    c.append(h('div', val, 'metric' + (val === 'Unavailable' ? ' na' : '')), h('div', label), h('small', sub));
+    c.append(h('div', val, 'metric' + (val === '—' ? ' na' : '')), h('div', label, 'kpi-label'), h('small', sub));
     kpis.append(c);
-  }
-
-  // Metadata table
-  const meta = el('meta-grid');
-  meta.replaceChildren();
-  const t = h('table');
-  const tbody = h('tbody');
-  const rows = [
-    ['Run ID', ds.id ?? 'Unavailable'],
-    ['Commit SHA', ds.commit ?? 'Unavailable'],
-    ['Start Timestamp', ds.startUtc ? `${fmtUtc(ds.startUtc)}  (${fmtIst(ds.startUtc)})` : 'Unavailable'],
-    ['End Timestamp', ds.endUtc ? `${fmtUtc(ds.endUtc)}  (${fmtIst(ds.endUtc)})` : 'Unavailable'],
-    ['Model', ds.modelName ?? 'Unavailable'],
-    ['Model SHA-256', ds.modelSha256 ?? 'Unavailable']
-  ];
-  for (const [k, v] of rows) {
-    const tr = h('tr');
-    tr.append(h('th', k), h('td', v, 'mono'));
-    tbody.append(tr);
-  }
-  t.append(tbody);
-  meta.append(t);
-
-  // Tirion vs fallback breakdown
-  const sb = el('source-breakdown');
-  sb.replaceChildren();
-  const ti = ds.tirionSelections;
-  const fb = ds.deterministicFallbacks;
-  if (typeof ti === 'number' && typeof fb === 'number' && (ti + fb) > 0) {
-    const total = ti + fb;
-    const track = h('div', undefined, 'bar-track');
-    const p1 = h('div', undefined, 'bar-seg seg-tirion');
-    p1.style.width = ((ti / total) * 100).toFixed(1) + '%';
-    const p2 = h('div', undefined, 'bar-seg seg-fallback');
-    p2.style.width = ((fb / total) * 100).toFixed(1) + '%';
-    track.append(p1, p2);
-    const leg = h('div', undefined, 'legend');
-    const l1 = h('span'); l1.append(h('span', undefined, 'dot seg-tirion'), `Tirion: ${ti} (${((ti / total) * 100).toFixed(1)}%)`);
-    const l2 = h('span'); l2.append(h('span', undefined, 'dot seg-fallback'), `Deterministic fallback: ${fb} (${((fb / total) * 100).toFixed(1)}%)`);
-    leg.append(l1, l2);
-    sb.append(track, leg);
-  } else {
-    sb.append(h('p', `Tirion: ${ti ?? 'Unavailable'} · Fallback: ${fb ?? 'Unavailable'} (complete breakdown unavailable for this dataset).`, 'empty'));
-  }
-
-  // Processing vs waiting breakdown
-  const tb = el('time-breakdown');
-  tb.replaceChildren();
-  const pm = ds.processingMs;
-  const wm = ds.waitingMs;
-  if (typeof pm === 'number' && typeof wm === 'number' && (pm + wm) > 0) {
-    const total = pm + wm;
-    const track = h('div', undefined, 'bar-track');
-    const p1 = h('div', undefined, 'bar-seg seg-proc');
-    p1.style.width = ((pm / total) * 100).toFixed(1) + '%';
-    const p2 = h('div', undefined, 'bar-seg seg-wait');
-    p2.style.width = ((wm / total) * 100).toFixed(1) + '%';
-    track.append(p1, p2);
-    const leg = h('div', undefined, 'legend');
-    const l1 = h('span'); l1.append(h('span', undefined, 'dot seg-proc'), `Processing: ${fmtMs(pm)} (${fmtExactMs(pm)})`);
-    const l2 = h('span'); l2.append(h('span', undefined, 'dot seg-wait'), `Waiting: ${fmtMs(wm)} (${fmtExactMs(wm)})`);
-    leg.append(l1, l2);
-    tb.append(track, leg);
-  } else {
-    tb.append(h('p', `Processing: ${fmtExactMs(pm)} · Waiting: ${fmtExactMs(wm)}`, 'empty'));
-  }
-
-  // Service-level breakdown
-  const st = el('service-table');
-  st.replaceChildren();
-  if (Array.isArray(ds.services) && ds.services.length > 0) {
-    const tbl = h('table');
-    const thead = h('thead');
-    const hr = h('tr');
-    for (const col of ['Service', 'Cycles', 'Repairs', 'Healthy', 'Review', 'Tirion', 'Fallback', 'Processing']) {
-      hr.append(h('th', col));
-    }
-    thead.append(hr);
-    const sbody = h('tbody');
-    for (const s of ds.services) {
-      const tr = h('tr');
-      for (const v of [s.service, s.total, s.repair, s.healthy, s.review, s.tirion, s.fallback, fmtMs(s.processingMs)]) {
-        tr.append(h('td', v));
-      }
-      sbody.append(tr);
-    }
-    tbl.append(thead, sbody);
-    st.append(tbl);
-  } else {
-    st.append(h('p', 'Per-service breakdown is unavailable in this summary artifact (requires cycle-level results).', 'empty'));
   }
 
   // Human review queue
@@ -523,26 +445,117 @@ function renderDataset(key) {
       rq.append(row);
     }
   } else if (ds.reviewQueue === 0) {
-    rq.append(h('p', 'Zero items in the human review queue for this dataset.', 'empty'));
+    rq.append(h('p', 'No items in the human review queue for this dataset.', 'empty'));
   } else {
-    rq.append(h('p', 'Detailed review items are unavailable in this snapshot; check the API Scenarios panel below for recorded escalations.', 'empty'));
+    // Show recorded scenario escalations honestly when cycle-level review items aren't in a summary file.
+    const scenarioReviews = (REPORT.scenarios || []).filter(s => s.outcome === 'review');
+    if (scenarioReviews.length) {
+      rq.append(h('p', 'Cycle-level review entries are not included in this summary artifact. Recorded scenario-suite escalation:', 'muted'));
+      for (const s of scenarioReviews) {
+        const row = h('div', undefined, 'scenario-row');
+        const left = h('div');
+        left.append(h('strong', s.name), h('div', s.reason || 'Escalated for human review', 'muted'));
+        row.append(left, h('span', 'review', 'badge review'));
+        rq.append(row);
+      }
+    } else {
+      rq.append(h('p', 'Detailed review items are unavailable for this dataset.', 'empty'));
+    }
+  }
+
+  // Processing vs waiting
+  const tb = el('time-breakdown');
+  tb.replaceChildren();
+  const pm = ds.processingMs;
+  const wm = ds.waitingMs;
+  if (typeof pm === 'number' && typeof wm === 'number' && (pm + wm) > 0) {
+    const total = pm + wm;
+    const track = h('div', undefined, 'bar-track');
+    const p1 = h('div', undefined, 'bar-seg seg-proc'); p1.style.width = ((pm / total) * 100).toFixed(1) + '%';
+    const p2 = h('div', undefined, 'bar-seg seg-wait'); p2.style.width = ((wm / total) * 100).toFixed(1) + '%';
+    track.append(p1, p2);
+    const leg = h('div', undefined, 'legend');
+    const l1 = h('span'); l1.append(h('span', undefined, 'dot seg-proc'), `Processing: ${fmtMs(pm)} (${((pm / total) * 100).toFixed(1)}%)`);
+    const l2 = h('span'); l2.append(h('span', undefined, 'dot seg-wait'), `Waiting: ${fmtMs(wm)} (${((wm / total) * 100).toFixed(1)}%)`);
+    leg.append(l1, l2);
+    tb.append(track, leg, h('p', `${fmtExactMs(pm)} processing · ${fmtExactMs(wm)} waiting`, 'muted mono'));
+  } else {
+    tb.append(h('p', `Processing: ${fmtExactMs(pm)} · Waiting: ${fmtExactMs(wm)}`, 'empty'));
+  }
+
+  // Tirion vs fallback
+  const sb = el('source-breakdown');
+  sb.replaceChildren();
+  const ti = ds.tirionSelections;
+  const fb = ds.deterministicFallbacks;
+  if (typeof ti === 'number' && typeof fb === 'number' && (ti + fb) > 0) {
+    const total = ti + fb;
+    const track = h('div', undefined, 'bar-track');
+    const p1 = h('div', undefined, 'bar-seg seg-tirion'); p1.style.width = ((ti / total) * 100).toFixed(1) + '%';
+    const p2 = h('div', undefined, 'bar-seg seg-fallback'); p2.style.width = ((fb / total) * 100).toFixed(1) + '%';
+    track.append(p1, p2);
+    const leg = h('div', undefined, 'legend');
+    const l1 = h('span'); l1.append(h('span', undefined, 'dot seg-tirion'), `Tirion: ${ti} (${((ti / total) * 100).toFixed(1)}%)`);
+    const l2 = h('span'); l2.append(h('span', undefined, 'dot seg-fallback'), `Deterministic fallback: ${fb} (${((fb / total) * 100).toFixed(1)}%)`);
+    leg.append(l1, l2);
+    sb.append(track, leg);
+  } else {
+    sb.append(h('p', `Tirion: ${ti ?? 'Unavailable'} · Fallback: ${fb ?? 'Unavailable'} (full split not present in this artifact).`, 'empty'));
+  }
+
+  // Technical metadata
+  const meta = el('meta-grid');
+  meta.replaceChildren();
+  const t = h('table');
+  const tbody = h('tbody');
+  for (const [k, v] of [
+    ['Run ID', ds.id ?? 'Unavailable'],
+    ['Commit SHA', ds.commit ?? 'Unavailable'],
+    ['Start Timestamp', ds.startUtc ? `${fmtUtc(ds.startUtc)}  (${fmtIst(ds.startUtc)})` : 'Unavailable'],
+    ['End Timestamp', ds.endUtc ? `${fmtUtc(ds.endUtc)}  (${fmtIst(ds.endUtc)})` : 'Unavailable'],
+    ['Model', ds.modelName ?? 'Unavailable'],
+    ['Model SHA-256', ds.modelSha256 ?? 'Unavailable']
+  ]) {
+    const tr = h('tr');
+    tr.append(h('th', k), h('td', v, 'mono'));
+    tbody.append(tr);
+  }
+  t.append(tbody);
+  meta.append(t);
+
+  // Service-level breakdown
+  const st = el('service-table');
+  st.replaceChildren();
+  if (Array.isArray(ds.services) && ds.services.length > 0) {
+    const tbl = h('table');
+    const thead = h('thead');
+    const hr = h('tr');
+    for (const col of ['Service', 'Cycles', 'Repairs', 'Healthy', 'Review', 'Tirion', 'Fallback', 'Processing']) hr.append(h('th', col));
+    thead.append(hr);
+    const sbody = h('tbody');
+    for (const s of ds.services) {
+      const tr = h('tr');
+      for (const v of [s.service, s.total, s.repair, s.healthy, s.review, s.tirion, s.fallback, fmtMs(s.processingMs)]) tr.append(h('td', v));
+      sbody.append(tr);
+    }
+    tbl.append(thead, sbody);
+    st.append(tbl);
+  } else {
+    st.append(h('p', 'Per-service breakdown is only available in cycle-level artifacts (select Rotating Pilot).', 'empty'));
   }
 
   // Model restart history
   const mr = el('model-restarts');
   mr.replaceChildren();
   if (Array.isArray(ds.restarts)) {
-    if (ds.restarts.length === 0) {
-      mr.append(h('p', '0 model server restarts recorded.', 'empty'));
-    } else {
+    if (ds.restarts.length === 0) mr.append(h('p', '0 model server restarts recorded.', 'empty'));
+    else {
       const ul = h('ul', undefined, 'timeline');
-      for (const r of ds.restarts) {
-        ul.append(h('li', `${fmtIst(r.at)} · ${r.event || 'restart'}${r.reason ? ' (' + r.reason + ')' : ''}`));
-      }
+      for (const r of ds.restarts) ul.append(h('li', `${fmtIst(r.at)} · ${r.event || 'restart'}${r.previousPid ? ' (prev PID ' + r.previousPid + ')' : ''}`));
       mr.append(ul);
     }
   } else {
-    mr.append(h('p', 'Model restart log is unavailable for this historical dataset (available once a continuous run directory is loaded).', 'empty'));
+    mr.append(h('p', 'Model restart history is unavailable for this historical snapshot.', 'empty'));
   }
 }
 
@@ -556,13 +569,13 @@ for (const [key, label] of datasetKeys) {
 }
 renderDataset(activeKey);
 
-// Scenarios panel
+// Scenarios explorer
 function showScenarioDetail(s) {
   const box = el('scenario-detail');
   box.replaceChildren(h('h3', s.name));
   if (s.reason) box.append(h('span', s.reason, 'badge review'));
   const cmp = h('div', undefined, 'compare');
-  for (const [label, data] of [['Before', s.before], ['After', s.after]]) {
+  for (const [label, data] of [['Before (Drifted)', s.before], ['After (Verified)', s.after]]) {
     if (!data) continue;
     const col = h('div');
     col.append(h('small', label), h('pre', JSON.stringify(data, null, 2)));
@@ -603,13 +616,35 @@ if (REPORT.recovery?.control?.length) {
     rt.append(li);
   }
   if (REPORT.recovery.verification) {
-    el('recovery-verification').append(h('small', 'Post-recovery Omega verification'), h('pre', JSON.stringify(REPORT.recovery.verification, null, 2)));
+    el('recovery-verification').append(h('small', 'Post-recovery Omega verification payload'), h('pre', JSON.stringify(REPORT.recovery.verification, null, 2)));
   }
 } else {
   rt.append(h('li', 'Recovery evidence unavailable.'));
 }
 
-// Quality gate — three independent states (historical, frozen, final)
+// Validator table
+const vt = el('validator-table');
+if (Array.isArray(REPORT.validationResults) && REPORT.validationResults.length) {
+  const tbl = h('table');
+  const thead = h('thead');
+  const hr = h('tr');
+  for (const col of ['Evidence File', 'Status', 'Checks', 'Primary Failure']) hr.append(h('th', col));
+  thead.append(hr);
+  const vbody = h('tbody');
+  for (const v of REPORT.validationResults) {
+    const tr = h('tr');
+    const firstFail = v.failedCheckIds?.[0] || '—';
+    const tdStatus = h('td'); tdStatus.append(h('span', v.status, 'badge ' + (v.valid ? 'valid' : 'invalid')));
+    tr.append(h('td', v.label, 'mono'), tdStatus, h('td', `${v.passedCount}/${v.totalChecks}`), h('td', firstFail, 'mono'));
+    vbody.append(tr);
+  }
+  tbl.append(thead, vbody);
+  vt.append(tbl);
+} else {
+  vt.append(h('p', 'No validator results embedded.', 'empty'));
+}
+
+// Quality gate (3 independent states)
 const qg = REPORT.qualityGate;
 const qgBox = el('quality-gate');
 if (qg && qg.historical) {
@@ -628,8 +663,7 @@ if (qg && qg.historical) {
     tdStage.append(h('strong', entry.label), h('div', entry.note || '', 'muted'));
     if (entry.ciRunUrl) {
       const a = h('a', 'View CI Run'); a.href = entry.ciRunUrl; a.target = '_blank'; a.rel = 'noopener';
-      const linkDiv = h('div'); linkDiv.append(a);
-      tdStage.append(linkDiv);
+      const d = h('div'); d.append(a); tdStage.append(d);
     }
     const covText = typeof entry.coveragePct === 'number' ? entry.coveragePct.toFixed(1) + '%' + (entry.status === 'passed-historical' ? ' (historical)' : '') : 'Unavailable';
     tr.append(tdStage, h('td', entry.commit ? entry.commit.slice(0, 7) : 'Pending', 'mono'), tdStatus, h('td', covText, 'mono'));
@@ -638,37 +672,11 @@ if (qg && qg.historical) {
   tbl.append(thead, qbody);
   qgBox.append(tbl);
   if (qg.sonarUrl) {
-    const p = h('p', undefined, 'muted');
-    p.style.marginTop = '8px';
+    const p = h('p', undefined, 'muted'); p.style.marginTop = '8px';
     const a2 = h('a', 'SonarQube Cloud Project'); a2.href = qg.sonarUrl; a2.target = '_blank'; a2.rel = 'noopener';
-    p.append('Live gate status: ', a2, ' (no tokens stored in dashboard).');
+    p.append('Live gate: ', a2);
     qgBox.append(p);
   }
-} else if (qg) {
-  qgBox.append(h('p', qg.note || 'Quality gate data unavailable.', 'muted'));
-}
-
-// Validator table
-const vt = el('validator-table');
-if (Array.isArray(REPORT.validationResults) && REPORT.validationResults.length) {
-  const tbl = h('table');
-  const thead = h('thead');
-  const hr = h('tr');
-  for (const col of ['Evidence File', 'Status', 'Checks', 'Key Failure']) hr.append(h('th', col));
-  thead.append(hr);
-  const vbody = h('tbody');
-  for (const v of REPORT.validationResults) {
-    const tr = h('tr');
-    const firstFail = v.failedCheckIds?.[0] || '—';
-    const badge = h('span', v.status, 'badge ' + (v.valid ? 'valid' : 'invalid'));
-    const tdStatus = h('td'); tdStatus.append(badge);
-    tr.append(h('td', v.label, 'mono'), tdStatus, h('td', `${v.passedCount}/${v.totalChecks}`), h('td', firstFail, 'mono'));
-    vbody.append(tr);
-  }
-  tbl.append(thead, vbody);
-  vt.append(tbl);
-} else {
-  vt.append(h('p', 'No validator results embedded.', 'empty'));
 }
 </script>
 </body>

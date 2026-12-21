@@ -19,14 +19,38 @@ async function buildValidContinuousDir(overrides = {}) {
   const commit = overrides.commit ?? FROZEN_COMMIT;
   const id = overrides.id ?? 'continuous-test-valid';
 
-  // 6 cycles: 3 repairs (2 tirion, 1 fallback), 1 healthy, 2 review
+  // Synthetic test fixture matching exact schema of frozen src/shift-scenarios.mjs (NOT real run evidence)
   const results = overrides.results ?? [
-    { name: 'orders-renamed', service: 'orders', decision: 'repair', source: 'tirion', processingMs: 30_000 },
-    { name: 'products-numeric', service: 'products', decision: 'repair', source: 'tirion', processingMs: 30_000 },
-    { name: 'users-nested', service: 'users', decision: 'repair', source: 'deterministic-fallback', processingMs: 30_000 },
-    { name: 'orders-healthy', service: 'orders', decision: 'healthy', processingMs: 10_000 },
-    { name: 'payments-unavailable', service: 'payments', decision: 'review', processingMs: 10_000 },
-    { name: 'orders-ambiguous', service: 'orders', decision: 'review', processingMs: 10_000 }
+    {
+      name: 'orders-renamed', service: 'orders', decision: 'repair', source: 'tirion', processingMs: 30_000,
+      before: { status: 200, body: { id: 'O81', amount: 15.5 }, issues: ['Missing total'] },
+      plan: { rename: { amount: 'total' } },
+      after: { status: 200, body: { id: 'O81', total: 15.5 }, issues: [] }
+    },
+    {
+      name: 'products-numeric', service: 'products', decision: 'repair', source: 'tirion', processingMs: 30_000,
+      before: { status: 200, body: { sku: 'P42', price: '37.25' }, issues: ['Invalid type for price'] },
+      plan: { number: ['price'] },
+      after: { status: 200, body: { sku: 'P42', price: 37.25 }, issues: [] }
+    },
+    {
+      name: 'users-nested', service: 'users', decision: 'repair', source: 'deterministic-fallback', processingMs: 30_000,
+      before: { status: 200, body: { data: { id: 'U19', name: 'Sam' } }, issues: ['Missing id', 'Missing name'] },
+      plan: { unwrap: 'data' },
+      after: { status: 200, body: { id: 'U19', name: 'Sam' }, issues: [] }
+    },
+    {
+      name: 'orders-healthy', service: 'orders', decision: 'healthy', processingMs: 10_000,
+      before: { status: 200, body: { id: 'O82', total: 9 }, issues: [] }
+    },
+    {
+      name: 'payments-unavailable', service: 'payments', decision: 'review', processingMs: 10_000,
+      before: { status: 503, body: { error: 'Unavailable' }, issues: ['Unexpected HTTP status 503', 'Missing id', 'Missing amount'] }
+    },
+    {
+      name: 'orders-ambiguous', service: 'orders', decision: 'review', processingMs: 10_000,
+      before: { status: 200, body: { id: 'O83', total: 7, amount: 8 }, issues: [] }
+    }
   ];
   const totalProc = overrides.processingMs ?? 120_000;
   const waitPerCycle = Math.floor((elapsedMs - totalProc) / results.length);
@@ -58,36 +82,60 @@ async function buildValidContinuousDir(overrides = {}) {
 
   const finalEvents = overrides.events ?? events;
 
-  // Health samples every 5 minutes (300,000 ms) so there are no gaps > 15 min
+  // Health samples every 5 minutes (300,000 ms) matching scripts/run-continuous.mjs
   const health = [];
   for (let t = startMs; t <= endMs; t += 300_000) {
     health.push({
       at: new Date(t).toISOString(),
       elapsedMs: t - startMs,
+      systemUptimeSec: 1200 + Math.floor((t - startMs) / 1000),
       completedCycles: results.length,
-      modelHealthy: true
+      lastScenario: results.at(-1)?.name || null,
+      lastDecision: results.at(-1)?.decision || null,
+      tirionSelections: results.filter(r => r.source === 'tirion').length,
+      deterministicFallbacks: results.filter(r => r.source === 'deterministic-fallback').length,
+      processingMs: totalProc,
+      waitingMs: totalWait,
+      modelHealthy: true,
+      memFreeMb: 2048,
+      memTotalMb: 4096,
+      diskAvailMb: 10240
     });
   }
   const finalHealth = overrides.health ?? health;
 
   const restarts = overrides.restarts ?? [];
+  const startCommit = Object.hasOwn(overrides, 'startCommit') ? overrides.startCommit : commit;
+  const endCommit = Object.hasOwn(overrides, 'endCommit') ? overrides.endCommit : commit;
+  const runtimeCommit = Object.hasOwn(overrides, 'runtimeCommit') ? overrides.runtimeCommit : commit;
+  const validationCommit = Object.hasOwn(overrides, 'validationCommit') ? overrides.validationCommit : commit;
+
   const startEndEvents = overrides.startEndEvents ?? [
-    { at: startedUtc, event: 'start', commit, id, durationMs: MIN_CONTINUOUS_MS },
-    { at: endedUtc, event: 'end', commit, id, started: startedUtc, ended: endedUtc, elapsedMs, valid: true }
+    { at: startedUtc, event: 'start', ...(startCommit !== undefined ? { commit: startCommit } : {}), id, durationMs: MIN_CONTINUOUS_MS, pid: 1001 },
+    { at: endedUtc, event: 'end', ...(endCommit !== undefined ? { commit: endCommit } : {}), id, started: startedUtc, ended: endedUtc, elapsedMs, valid: true, stateSource: 'shift-result.json', code: 0, signal: null }
   ];
 
   const runtime = {
     id,
-    commit,
+    ...(runtimeCommit !== undefined ? { commit: runtimeCommit } : {}),
     startedUtc,
     endedUtc,
     elapsedMs,
-    modelServerRestarts: overrides.runtimeRestartCount ?? restarts.length
+    durationTargetMs: elapsedMs,
+    intervalMs: 1000,
+    exitCode: 0,
+    signal: null,
+    interrupted: false,
+    modelServerRestarts: overrides.runtimeRestartCount ?? restarts.length,
+    stateSource: 'shift-result.json'
   };
 
   const state = {
     id,
     live: true,
+    target: results.length,
+    intervalMs: 1000,
+    durationMs: elapsedMs,
     status: overrides.stateStatus ?? 'complete',
     results,
     processingMs: totalProc,
@@ -96,7 +144,7 @@ async function buildValidContinuousDir(overrides = {}) {
 
   const validation = {
     id,
-    commit: overrides.validationCommit ?? commit,
+    ...(validationCommit !== undefined ? { commit: validationCommit } : {}),
     valid: true,
     status: 'complete',
     startedUtc,
@@ -105,9 +153,13 @@ async function buildValidContinuousDir(overrides = {}) {
     processingMs: totalProc,
     waitingMs: totalWait,
     completedCycles: overrides.validationCycles ?? results.length,
+    repairCount: results.filter(r => r.decision === 'repair').length,
+    healthyCount: results.filter(r => r.decision === 'healthy').length,
+    reviewCount: results.filter(r => r.decision === 'review').length,
     tirionSelections: overrides.validationTirion ?? results.filter(r => r.source === 'tirion').length,
     deterministicFallbacks: overrides.validationFallback ?? results.filter(r => r.source === 'deterministic-fallback').length,
-    modelServerRestarts: restarts.length
+    modelServerRestarts: restarts.length,
+    stateSource: 'shift-result.json'
   };
 
   const files = {
@@ -375,6 +427,88 @@ test('distinguishes official eligibility checks from internal quality checks', a
     assert.ok(res.checks.some(c => c.category === 'official_eligibility'));
     assert.ok(res.checks.some(c => c.category === 'internal_quality'));
     assert.ok(res.thresholds?.minElapsedMs === MIN_CONTINUOUS_MS);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+// --- Verification evidence regression tests (Checkpoint 4) ---
+const validBaseResults = () => [
+  { name: 'orders-renamed', service: 'orders', decision: 'repair', source: 'tirion', processingMs: 30_000, after: { status: 200, body: { id: 'O81', total: 15.5 }, issues: [] } },
+  { name: 'products-numeric', service: 'products', decision: 'repair', source: 'tirion', processingMs: 30_000, after: { status: 200, body: { sku: 'P42', price: 37.25 }, issues: [] } },
+  { name: 'users-nested', service: 'users', decision: 'repair', source: 'deterministic-fallback', processingMs: 30_000, after: { status: 200, body: { id: 'U19', name: 'Sam' }, issues: [] } },
+  { name: 'orders-healthy', service: 'orders', decision: 'healthy', processingMs: 10_000 },
+  { name: 'payments-unavailable', service: 'payments', decision: 'review', processingMs: 10_000 },
+  { name: 'orders-ambiguous', service: 'orders', decision: 'review', processingMs: 10_000 }
+];
+
+for (const [label, mutator] of [
+  ['missing after object', r => { delete r[0].after; }],
+  ['null after object', r => { r[0].after = null; }],
+  ['missing HTTP status', r => { delete r[0].after.status; }],
+  ['missing issues array', r => { delete r[0].after.issues; }],
+  ['non-empty issues array', r => { r[0].after.issues = ['Missing total']; }],
+  ['missing required response body', r => { delete r[0].after.body; }],
+  ['missing scenario field in response body', r => { delete r[0].after.body.total; }]
+]) {
+  test(`verification rejects repair with ${label}`, async () => {
+    const results = validBaseResults();
+    mutator(results);
+    const dir = await buildValidContinuousDir({ results });
+    try {
+      const res = await validateEvidencePath(dir, { expectedCommit: FROZEN_COMMIT });
+      assert.equal(res.valid, false);
+      assert.ok(res.failedCheckIds.includes('cycle_count_reconciliation'));
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+}
+
+test('verification accepts valid repairs alongside healthy and review decisions without after', async () => {
+  const dir = await buildValidContinuousDir({ results: validBaseResults() });
+  try {
+    const res = await validateEvidencePath(dir, { expectedCommit: FROZEN_COMMIT });
+    assert.equal(res.valid, true, JSON.stringify(res.checks.filter(c => !c.passed), null, 2));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+// --- Commit provenance regression tests (Checkpoint 4) ---
+for (const [label, override] of [
+  ['missing start commit', { startCommit: undefined }],
+  ['missing end commit', { endCommit: undefined }],
+  ['missing runtime commit', { runtimeCommit: undefined }],
+  ['missing validation commit', { validationCommit: undefined }],
+  ['different valid-looking commit identifiers', { endCommit: 'b'.repeat(40) }],
+  ['invalid SHA length', { runtimeCommit: 'e21f9a5' }],
+  ['incorrect expected commit', {}]
+]) {
+  test(`commit provenance rejects ${label}`, async () => {
+    const dir = await buildValidContinuousDir(override);
+    try {
+      const expected = label === 'incorrect expected commit' ? 'c'.repeat(40) : FROZEN_COMMIT;
+      const res = await validateEvidencePath(dir, { expectedCommit: expected });
+      assert.equal(res.valid, false);
+      assert.ok(res.failedCheckIds.includes('frozen_execution_commit'), `expected frozen_execution_commit failure for ${label}`);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+}
+
+test('frozen runner schema compatibility with model restart log passes 14/14 checks', async () => {
+  const dir = await buildValidContinuousDir({
+    restarts: [
+      { at: '2026-12-21T08:10:00Z', event: 'model_server_restart', restartCount: 1, previousPid: '2200', memAvailableKb: 1850000 }
+    ]
+  });
+  try {
+    const res = await validateEvidencePath(dir, { expectedCommit: FROZEN_COMMIT });
+    assert.equal(res.valid, true, JSON.stringify(res.checks.filter(c => !c.passed), null, 2));
+    assert.equal(res.passedCount, 14);
+    assert.equal(res.summary.modelServerRestarts, 1);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

@@ -24,6 +24,36 @@ const SECRET_PATTERNS = [
 const CORE_MANIFEST_FILES = ['runtime.json', 'start-end.jsonl', 'events.jsonl', 'validation.json'];
 const HANDOFF_EVENT_NAMES = new Set(['session_resumed', 'handoff', 'checkpoint_handoff', 'segment_started', 'worker_restarted']);
 
+// Exact contract schemas from frozen src/shift-scenarios.mjs (e21f9a5852952557143a0569b92637567776eb1c)
+const KNOWN_SCENARIO_SCHEMAS = {
+  'orders-renamed': { status: 200, fields: { id: 'string', total: 'number' } },
+  'products-numeric': { status: 200, fields: { sku: 'string', price: 'number' } },
+  'users-nested': { status: 200, fields: { id: 'string', name: 'string' } }
+};
+
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+}
+
+function validateRepairVerification(r) {
+  if (!isPlainObject(r.after)) return 'missing_or_null_after';
+  const expected = KNOWN_SCENARIO_SCHEMAS[r.name];
+  const expectedStatus = expected?.status ?? 200;
+  if (typeof r.after.status !== 'number' || r.after.status !== expectedStatus) return 'invalid_after_status';
+  if (!Array.isArray(r.after.issues)) return 'missing_issues_array';
+  if (r.after.issues.length > 0) return 'non_empty_issues';
+  if (!isPlainObject(r.after.body)) return 'missing_after_body';
+  if (expected) {
+    for (const [key, type] of Object.entries(expected.fields)) {
+      if (!Object.hasOwn(r.after.body, key)) return `missing_body_field:${key}`;
+      const val = r.after.body[key];
+      if (type === 'number' && (typeof val !== 'number' || !Number.isFinite(val))) return `invalid_body_type:${key}`;
+      if (type === 'string' && typeof val !== 'string') return `invalid_body_type:${key}`;
+    }
+  }
+  return null;
+}
+
 function parseIso(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
   const ms = Date.parse(value);
@@ -298,11 +328,12 @@ export function validateContinuousBundle(bundle, options = {}) {
   const repairCount = results.filter(r => r.decision === 'repair').length;
   const healthyCount = results.filter(r => r.decision === 'healthy').length;
   const reviewCount = results.filter(r => r.decision === 'review').length;
-  const failedVerifications = results.filter(r =>
-    r.decision === 'repair' &&
-    r.after !== undefined &&
-    (r.after?.status !== 200 || !Array.isArray(r.after?.issues) || r.after.issues.length > 0)
-  );
+  const verificationFailures = [];
+  for (const r of results) {
+    if (r.decision !== 'repair') continue;
+    const err = validateRepairVerification(r);
+    if (err) verificationFailures.push(`${r.name ?? 'unknown'}:${err}`);
+  }
   const decisionSumMatches = (repairCount + healthyCount + reviewCount) === resultsCount;
   const validationCyclesMatch = validation?.completedCycles === undefined || validation.completedCycles === resultsCount;
   const validationStatusConsistent =
@@ -316,12 +347,12 @@ export function validateContinuousBundle(bundle, options = {}) {
     validationCyclesMatch &&
     validationStatusConsistent &&
     cycleEventsMatch &&
-    failedVerifications.length === 0;
+    verificationFailures.length === 0;
   checks.push(makeCheck(
     'cycle_count_reconciliation',
     'Cycle count, activity & verification reconciliation',
     cyclesOk,
-    `results=${resultsCount} (min=${minCycles}), cycleEvents=${cycleEventsCount}, validation=${validation?.completedCycles ?? 'n/a'}, statusConsistent=${validationStatusConsistent}, failedVerifications=${failedVerifications.length}, decisions(repair=${repairCount}+healthy=${healthyCount}+review=${reviewCount})`,
+    `results=${resultsCount} (min=${minCycles}), cycleEvents=${cycleEventsCount}, validation=${validation?.completedCycles ?? 'n/a'}, statusConsistent=${validationStatusConsistent}, failedVerifications=${verificationFailures.length}${verificationFailures.length ? ' [' + verificationFailures.slice(0, 4).join(', ') + ']' : ''}, decisions(repair=${repairCount}+healthy=${healthyCount}+review=${reviewCount})`,
     'internal_quality'
   ));
 
@@ -403,25 +434,40 @@ export function validateContinuousBundle(bundle, options = {}) {
     'internal_quality'
   ));
 
-  // 12. Frozen execution commit SHA (internal quality)
-  const commits = [
-    runtime?.commit,
-    startEvent?.commit,
-    endEvent?.commit,
-    validation?.commit
-  ].filter(Boolean);
-  const uniqueCommits = [...new Set(commits)];
-  const allSha40 = uniqueCommits.length > 0 && uniqueCommits.every(c => SHA40_RE.test(c));
+  // 12. Frozen execution commit SHA provenance (internal quality)
+  const commitSources = [
+    ['runtime.json', runtime?.commit],
+    ['start_event', startEvent?.commit],
+    ['end_event', endEvent?.commit],
+    ['validation.json', validation?.commit]
+  ];
+  const requireAllSources = sourceType === 'continuous-dir';
+  const missingCommitSources = commitSources
+    .filter(([, val]) => typeof val !== 'string' || !val.trim())
+    .map(([name]) => name);
+  const invalidCommitSources = commitSources
+    .filter(([, val]) => typeof val === 'string' && val.trim() && !SHA40_RE.test(val))
+    .map(([name, val]) => `${name}=${val}`);
+  const presentCommits = commitSources
+    .map(([, val]) => val)
+    .filter(val => typeof val === 'string' && val.trim());
+  const uniqueCommits = [...new Set(presentCommits)];
   const commitsConsistent = uniqueCommits.length === 1;
   const matchesExpected = !expectedCommit || (uniqueCommits.length === 1 && uniqueCommits[0] === expectedCommit);
-  const commitOk = allSha40 && commitsConsistent && matchesExpected;
+  const allMandatoryPresent = !requireAllSources || missingCommitSources.length === 0;
+  const commitOk =
+    allMandatoryPresent &&
+    presentCommits.length > 0 &&
+    invalidCommitSources.length === 0 &&
+    commitsConsistent &&
+    matchesExpected;
   checks.push(makeCheck(
     'frozen_execution_commit',
-    'Frozen execution commit SHA',
+    'Frozen execution commit SHA provenance',
     commitOk,
-    uniqueCommits.length === 0
-      ? 'No commit SHA recorded'
-      : `commits=[${uniqueCommits.join(', ')}]${expectedCommit ? `, expected=${expectedCommit}` : ''}`,
+    commitOk
+      ? `All ${requireAllSources ? '4/4 mandatory ' : ''}sources match ${uniqueCommits[0]}`
+      : `missing=[${missingCommitSources.join(', ')}], invalid=[${invalidCommitSources.join(', ')}], unique=[${uniqueCommits.join(', ')}]${expectedCommit ? `, expected=${expectedCommit}` : ''}`,
     'internal_quality'
   ));
 
