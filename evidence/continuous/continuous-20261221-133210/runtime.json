@@ -1,0 +1,37 @@
+{
+  "id": "continuous-20261221-133210",
+  "commit": "e21f9a5852952557143a0569b92637567776eb1c",
+  "startedUtc": "2026-12-21T13:47:24.378Z",
+  "startedIst": "21/12/2026, 19:17:24 IST",
+  "durationTargetMs": 23400000,
+  "intervalMs": 300000,
+  "nodeVersion": "v22.24.0",
+  "omegaVersions": {
+    "core": "1.5.0",
+    "memory": "1.5.0",
+    "sdk": "1.5.0"
+  },
+  "tirionBin": "/opt/nightwatch/nightwatch-tools/tirion/tirion",
+  "tirionVersion": "v0.5.0.983",
+  "llamaServer": "/opt/nightwatch/nightwatch-tools/llama/llama-b13465/llama-server",
+  "llamaVersion": "b13465",
+  "modelFile": "/opt/nightwatch/nightwatch-tools/Qwen_Qwen3-1.7B-Q4_K_M.gguf",
+  "modelName": "Qwen3-1.7B-Q4_K_M",
+  "modelSha256": "72c5c3cb38fa32d5256e2fe30d03e7a64c6c79e668ad84057e3bd66e250b24fb",
+  "llamaConfig": {
+    "ctx": 8192,
+    "batch": 64,
+    "ubatch": 32,
+    "threads": 2,
+    "parallelSlots": 1,
+    "extraArgs": "--reasoning off --chat-template-kwargs {\"enable_thinking\":false}"
+  },
+  "endedUtc": "2026-12-21T20:17:31.702Z",
+  "endedIst": "22/12/2026, 01:47:31 IST",
+  "elapsedMs": 23407233,
+  "exitCode": 0,
+  "signal": null,
+  "interrupted": false,
+  "modelServerRestarts": 0,
+  "stateSource": "shift-result.json"
+}

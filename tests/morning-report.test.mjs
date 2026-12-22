@@ -52,3 +52,50 @@ test('dashboard report handles completed continuous run bundle', () => {
   assert.equal(report.datasets.continuous.reviewQueue, 1);
   assert.equal(report.datasets.continuous.services.length, 2);
 });
+test('dashboard report accurately aggregates verified continuous-20261221-133210 without double-counting historical runs', async () => {
+  const base = new URL('../evidence/continuous/continuous-20261221-133210/', import.meta.url);
+  const readC = async name => JSON.parse(await readFile(new URL(name, base), 'utf8'));
+  const healthText = await readFile(new URL('health.jsonl', base), 'utf8');
+  const health = healthText.trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const startEndText = await readFile(new URL('start-end.jsonl', base), 'utf8');
+  const startEnd = startEndText.trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const eventsText = await readFile(new URL('events.jsonl', base), 'utf8');
+  const events = eventsText.trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const report = buildDashboardReport({
+    continuous: {
+      runtime: await readC('runtime.json'),
+      state: await readC('shift-result.json'),
+      validation: await readC('validation.json'),
+      restarts: [],
+      health,
+      startEnd,
+      events
+    },
+    pilot: await read('rotating-model-selection.json'),
+    rotatingSummary: await read('rotating-six-hour-summary.json'),
+    legacyShift: await read('six-hour-live-shift.json')
+  });
+  const c = report.datasets.continuous;
+  assert.equal(c.id, 'continuous-20261221-133210');
+  assert.equal(c.status, 'complete');
+  assert.equal(c.completedCycles, 61);
+  assert.equal(c.verifiedRepairs, 31);
+  assert.equal(c.healthyResponses, 10);
+  assert.equal(c.reviewQueue, 20);
+  assert.equal(c.verifiedRepairs + c.healthyResponses + c.reviewQueue, c.completedCycles);
+  assert.equal(c.tirionSelections, 31);
+  assert.equal(c.deterministicFallbacks, 0);
+  assert.equal(c.processingMs, 5266580);
+  assert.equal(c.waitingMs, 18133501);
+  assert.equal(c.scenarios.length, 6);
+  assert.equal(c.heartbeatSummary.totalSamples, 390);
+  assert.equal(c.heartbeatSummary.healthySamples, 389);
+  assert.equal(c.heartbeatSummary.unhealthySamples, 1);
+  assert.equal(c.heartbeatSummary.finalShutdownSampleExpected, true);
+  // Historical runs remain strictly separated from continuous qualification counts.
+  assert.equal(report.datasets.pilot.isContinuousSingleRun, false);
+  assert.equal(report.datasets.rotatingSplit.isContinuousSingleRun, false);
+  assert.equal(report.datasets.legacyShift.isContinuousSingleRun, false);
+  assert.equal(report.qualityGate.frozen.status, 'passed');
+});
+

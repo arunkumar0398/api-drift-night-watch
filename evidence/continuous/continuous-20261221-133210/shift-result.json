@@ -1,0 +1,1412 @@
+{
+  "id": "continuous-20261221-133210",
+  "live": true,
+  "target": 6,
+  "intervalMs": 300000,
+  "durationMs": 23400000,
+  "status": "complete",
+  "results": [
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 378465
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 153882
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 139891
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 10012
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 11985
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11605
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 149323
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 139326
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 143049
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 10937
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 12146
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11634
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 144982
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 148168
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 150619
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 11031
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 13348
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11936
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 152943
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 140327
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 142502
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 10859
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 11466
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11904
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 144689
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 156593
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 136998
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 10572
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 13771
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11702
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 162329
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 146694
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 154686
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 10989
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 12057
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11662
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 154569
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 147263
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 154130
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 10660
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 13271
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11626
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 165670
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 140038
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 152334
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 8492
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 11106
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11397
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 151187
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 161547
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 162106
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 11034
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 12502
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11864
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 162200
+    },
+    {
+      "name": "products-numeric",
+      "service": "products",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": "37.25"
+        },
+        "issues": [
+          "Invalid type for price"
+        ]
+      },
+      "plan": {
+        "number": [
+          "price"
+        ]
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "sku": "P42",
+          "price": 37.25
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 170733
+    },
+    {
+      "name": "users-nested",
+      "service": "users",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "data": {
+            "id": "U19",
+            "name": "Sam"
+          }
+        },
+        "issues": [
+          "Missing id",
+          "Missing name"
+        ]
+      },
+      "plan": {
+        "unwrap": "data"
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "U19",
+          "name": "Sam"
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 160058
+    },
+    {
+      "name": "orders-healthy",
+      "service": "orders",
+      "decision": "healthy",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O82",
+          "total": 9
+        },
+        "issues": []
+      },
+      "processingMs": 10234
+    },
+    {
+      "name": "payments-unavailable",
+      "service": "payments",
+      "decision": "review",
+      "before": {
+        "status": 503,
+        "body": {
+          "error": "Unavailable"
+        },
+        "issues": [
+          "Unexpected HTTP status 503",
+          "Missing id",
+          "Missing amount"
+        ]
+      },
+      "processingMs": 14335
+    },
+    {
+      "name": "orders-ambiguous",
+      "service": "orders",
+      "decision": "review",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O83",
+          "total": 7,
+          "amount": 8
+        },
+        "issues": []
+      },
+      "processingMs": 11291
+    },
+    {
+      "name": "orders-renamed",
+      "service": "orders",
+      "decision": "repair",
+      "before": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "amount": 15.5
+        },
+        "issues": [
+          "Missing total"
+        ]
+      },
+      "plan": {
+        "rename": {
+          "amount": "total"
+        }
+      },
+      "after": {
+        "status": 200,
+        "body": {
+          "id": "O81",
+          "total": 15.5
+        },
+        "issues": []
+      },
+      "source": "tirion",
+      "processingMs": 151849
+    }
+  ],
+  "processingMs": 5266580,
+  "waitingMs": 18133501
+}

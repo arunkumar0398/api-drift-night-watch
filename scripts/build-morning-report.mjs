@@ -6,7 +6,10 @@ import { validateEvidencePath } from '../src/evidence-validator.mjs';
 
 const args = process.argv.slice(2);
 const continuousIdx = args.indexOf('--continuous');
-const continuousDir = continuousIdx >= 0 ? args[continuousIdx + 1] : null;
+const defaultContinuous = resolve('evidence/continuous/continuous-20261221-133210');
+const continuousDir = continuousIdx >= 0
+  ? args[continuousIdx + 1]
+  : (existsSync(defaultContinuous) ? defaultContinuous : null);
 
 const readJson = async path => {
   try {
@@ -34,9 +37,12 @@ if (continuousDir && existsSync(continuousDir)) {
   const state = (await readJson(join(continuousDir, 'shift-result.json'))) || (await readJson(join(continuousDir, 'state.json')));
   const validation = await readJson(join(continuousDir, 'validation.json'));
   const restarts = await readJsonl(join(continuousDir, 'model-restarts.jsonl'));
-  continuous = { runtime, state, validation, restarts };
-  const valRes = await validateEvidencePath(continuousDir);
-  validationResults.push({ label: continuousDir, ...valRes });
+  const health = await readJsonl(join(continuousDir, 'health.jsonl'));
+  const startEnd = await readJsonl(join(continuousDir, 'start-end.jsonl'));
+  const events = await readJsonl(join(continuousDir, 'events.jsonl'));
+  continuous = { runtime, state, validation, restarts, health, startEnd, events };
+  const valRes = await validateEvidencePath(continuousDir, { expectedCommit: runtime?.commit ?? undefined });
+  validationResults.push({ label: 'evidence/continuous/' + (runtime?.id ?? 'qualification'), ...valRes });
 } else {
   const partial = await readJson(ev('continuous-dec21-partial.json'));
   if (partial) continuous = { partial };

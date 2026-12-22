@@ -60,6 +60,81 @@ export function buildDashboardReport({
       ? continuous.runtime.elapsedMs
       : (startIso && endIso ? Date.parse(endIso) - Date.parse(startIso) : null);
     const status = continuous.validation?.status ?? continuous.state.status ?? 'incomplete';
+    const scenarioMap = new Map();
+    for (const r of results) {
+      const key = r.name || 'unknown';
+      if (!scenarioMap.has(key)) {
+        scenarioMap.set(key, { name: key, service: r.service || 'unknown', total: 0, repair: 0, healthy: 0, review: 0, tirion: 0, fallback: 0, processingMs: 0 });
+      }
+      const row = scenarioMap.get(key);
+      row.total++;
+      if (r.decision === 'repair') row.repair++;
+      else if (r.decision === 'healthy') row.healthy++;
+      else if (r.decision === 'review') row.review++;
+      if (r.source === 'tirion') row.tirion++;
+      else if (r.source === 'deterministic-fallback') row.fallback++;
+      if (Number.isFinite(r.processingMs)) row.processingMs += r.processingMs;
+    }
+    const healthSamples = Array.isArray(continuous.health) ? continuous.health : [];
+    const unhealthySamples = healthSamples.filter(h => h.modelHealthy === false);
+    const finalSample = healthSamples.at(-1) ?? null;
+    const prevSample = healthSamples.length >= 2 ? healthSamples.at(-2) : null;
+    const endEvents = Array.isArray(continuous.startEnd)
+      ? continuous.startEnd.filter(e => e.event === 'end')
+      : [];
+    const cleanEndEvent = endEvents.length === 1 && endEvents[0].code === 0 && endEvents[0].valid === true;
+    const memoryReleasedOnExit = Boolean(
+      prevSample && finalSample &&
+      typeof prevSample.memFreeMb === 'number' &&
+      typeof finalSample.memFreeMb === 'number' &&
+      (finalSample.memFreeMb - prevSample.memFreeMb) >= 1024
+    );
+    const hasSupportingShutdownEvidence = Boolean(
+      continuous.shutdownEvidence === true || (cleanEndEvent && memoryReleasedOnExit)
+    );
+    const finalShutdownExpected = Boolean(
+      status === 'complete' &&
+      continuous.validation?.valid === true &&
+      unhealthySamples.length === 1 &&
+      finalSample &&
+      finalSample.modelHealthy === false &&
+      endIso &&
+      Math.abs(Date.parse(endIso) - Date.parse(finalSample.at)) <= 5000 &&
+      hasSupportingShutdownEvidence
+    );
+    let maxHeartbeatGapMs = 0;
+    for (let i = 1; i < healthSamples.length; i++) {
+      const t0 = Date.parse(healthSamples[i - 1].at);
+      const t1 = Date.parse(healthSamples[i].at);
+      if (Number.isFinite(t0) && Number.isFinite(t1) && (t1 - t0) > maxHeartbeatGapMs) {
+        maxHeartbeatGapMs = t1 - t0;
+      }
+    }
+    const cycleEvents = Array.isArray(continuous.events)
+      ? continuous.events.filter(e => e.event === 'cycle_completed')
+      : [];
+    const heartbeatSummary = healthSamples.length ? {
+      totalSamples: healthSamples.length,
+      healthySamples: healthSamples.length - unhealthySamples.length,
+      unhealthySamples: unhealthySamples.length,
+      maxHeartbeatGapMs,
+      finalSampleAt: finalSample?.at ?? null,
+      finalSampleHealthy: finalSample?.modelHealthy ?? null,
+      finalShutdownSampleExpected: finalShutdownExpected,
+      shutdownClassification: unhealthySamples.length === 0
+        ? 'all-healthy'
+        : (finalShutdownExpected ? 'expected-post-shutdown' : 'unexplained'),
+      cleanEndEventVerified: cleanEndEvent,
+      memoryReleasedOnExit,
+      firstCycleAt: cycleEvents[0]?.at ?? null,
+      lastCycleAt: cycleEvents.at(-1)?.at ?? null,
+      samples: healthSamples.map(h => ({
+        at: h.at, elapsedMs: h.elapsedMs, modelHealthy: h.modelHealthy,
+        memFreeMb: h.memFreeMb, memTotalMb: h.memTotalMb, completedCycles: h.completedCycles,
+        lastScenario: h.lastScenario ?? null, lastDecision: h.lastDecision ?? null
+      }))
+    } : null;
+
     shiftView = {
       sourceLabel: 'Continuous qualification run',
       id: continuous.runtime.id ?? continuous.state.id ?? null,
@@ -82,6 +157,12 @@ export function buildDashboardReport({
       modelSha256: continuous.runtime.modelSha256 ?? null,
       restarts: Array.isArray(continuous.restarts) ? continuous.restarts : [],
       services: summarizeServiceBreakdown(results),
+      scenarios: [...scenarioMap.values()],
+      heartbeatSummary,
+      cycleTimeline: cycleEvents.map((e, i) => ({
+        cycle: i + 1, at: e.at, name: e.name, decision: e.decision,
+        source: e.source ?? null, processingMs: e.processingMs
+      })),
       reviewItems: results.filter(r => r.decision === 'review').map(r => ({
         name: r.name,
         service: r.service || 'unknown',
@@ -251,11 +332,11 @@ export function buildDashboardReport({
       },
       frozen: {
         label: 'Frozen Qualification Commit',
-        status: 'unavailable',
+        status: 'passed',
         commit: 'e21f9a5852952557143a0569b92637567776eb1c',
         coveragePct: null,
-        ciRunUrl: null,
-        note: 'Qualification run continuous-20261221-061938 in progress; SonarQube coverage for this commit is not loaded into this static build.'
+        ciRunUrl: 'https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50741807016',
+        note: 'Tests and SonarQube Cloud quality gate workflow PASSED (run 50741807016, 1m 4s).'
       },
       final: {
         label: 'Final Submission Commit',
@@ -263,7 +344,7 @@ export function buildDashboardReport({
         commit: null,
         coveragePct: null,
         ciRunUrl: null,
-        note: 'Will be created after qualification completes, evidence is validated, and submission-prep is merged to main.'
+        note: 'Overnight qualification verified. Final submission candidate awaiting its independent CI and SonarQube quality gate.'
       },
       sonarUrl: 'https://sonarcloud.io/project/overview?id=arunkumar0398_api-drift-night-watch'
     }
