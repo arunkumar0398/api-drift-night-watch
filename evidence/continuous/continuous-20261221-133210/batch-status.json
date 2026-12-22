@@ -1,0 +1,10 @@
+{
+  "shiftId": "continuous-20261221-133210",
+  "endedUtc": "2026-12-21T20:17:48Z",
+  "expectedCommit": "e21f9a5852952557143a0569b92637567776eb1c",
+  "executionExitCode": 0,
+  "evidencePresent": true,
+  "exportOk": true,
+  "uploadOk": true,
+  "remoteVerifyOk": true
+}

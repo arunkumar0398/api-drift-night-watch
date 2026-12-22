@@ -1,0 +1,31 @@
+# Sanitized public-facing inventory of periodic progress snapshots (derived from private bucket listing).
+# Original raw listing is preserved separately in the private evidence archive.
+# Bucket URI redacted; relative object paths, upload timestamps (UTC), and sizes (bytes) are preserved verbatim.
+nightwatch-evidence/continuous-20261221-133210/progress/:
+      8356  2026-12-21T14:02:27Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T140224Z.zip
+     10100  2026-12-21T14:17:31Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T141730Z.zip
+     12099  2026-12-21T14:32:35Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T143233Z.zip
+     14262  2026-12-21T14:47:39Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T144738Z.zip
+     15450  2026-12-21T15:02:43Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T150242Z.zip
+     17581  2026-12-21T15:17:47Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T151746Z.zip
+     19386  2026-12-21T15:32:52Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T153250Z.zip
+     21180  2026-12-21T15:47:55Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T154754Z.zip
+     23327  2026-12-21T16:03:00Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T160258Z.zip
+     24488  2026-12-21T16:18:04Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T161802Z.zip
+     26584  2026-12-21T16:33:08Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T163307Z.zip
+     28151  2026-12-21T16:48:12Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T164811Z.zip
+     29675  2026-12-21T17:03:17Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T170315Z.zip
+     31969  2026-12-21T17:18:23Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T171820Z.zip
+     33007  2026-12-21T17:33:29Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T173327Z.zip
+     34962  2026-12-21T17:48:34Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T174831Z.zip
+     36911  2026-12-21T18:03:41Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T180339Z.zip
+     38215  2026-12-21T18:18:46Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T181843Z.zip
+     40363  2026-12-21T18:33:55Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T183351Z.zip
+     41714  2026-12-21T18:49:02Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T184900Z.zip
+     43637  2026-12-21T19:04:08Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T190404Z.zip
+     45681  2026-12-21T19:19:14Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T191912Z.zip
+     46841  2026-12-21T19:34:20Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T193417Z.zip
+     48670  2026-12-21T19:49:26Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T194924Z.zip
+     50454  2026-12-21T20:04:30Z  nightwatch-evidence/continuous-20261221-133210/progress/progress-20261221T200429Z.zip
+TOTAL: 25 objects, 743063 bytes (725.65kiB)
+
