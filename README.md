@@ -107,7 +107,7 @@ flowchart TD
 - **Independent validator (`scripts/validate-evidence.mjs` / `src/evidence-validator.mjs`):** 14 automated checks verifying single continuous execution, start/end timestamps, `>= 21,600,000 ms`, monotonicity, event integrity, gap-free health telemetry, cycle/decision/verification reconciliation, Tirion/fallback/restart reconciliation, processing/waiting totals, frozen commit SHA provenance (`4/4` sources), SHA-256 checksums (`7/7` core files), and zero credential leakage.
 - **SonarQube Cloud:** configured in [`sonar-project.properties`](sonar-project.properties) and [`.github/workflows/quality.yml`](.github/workflows/quality.yml) (`sonar.qualitygate.wait=true`).
 - Frozen qualification commit `e21f9a5852952557143a0569b92637567776eb1c` **passed** CI & SonarQube Cloud in [run `50741807016`](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50741807016).
-- *Note:* `submission-prep` branch changes will receive an independent SonarQube Cloud gate when opened as a PR or merged to `main`.
+- *Merged presentation commit:* PR #1 merged to `main` at [`be501c1a4d9934c3fdd5974e25f5a4fbe0c5d632`](https://github.com/arunkumar0398/api-drift-night-watch/commit/be501c1a4d9934c3fdd5974e25f5a4fbe0c5d632) and **passed** CI & SonarQube Cloud in [run `50960484539`](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50960484539).
 
 ---
 
@@ -182,7 +182,7 @@ node scripts/recovery-demo.mjs
 ## Evidence Provenance
 
 - **Frozen execution commit (`main`):** [`e21f9a5852952557143a0569b92637567776eb1c`](https://github.com/arunkumar0398/api-drift-night-watch/commit/e21f9a5852952557143a0569b92637567776eb1c) — historical CI & SonarQube Cloud **PASSED** in [run `50741807016`](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50741807016).
-- **Submission presentation branch (`submission-prep`, base `9f5cef9a4e184120835f50ea9a571a3d287dc6fa`):** integrates evidence, validator, dashboard, screenshots, and documentation without modifying the frozen execution source. Its own PR quality gate will run only after the branch is pushed and a PR is opened.
+- **Merged evidence dashboard (`main`, PR #1):** Merged at [`be501c1a4d9934c3fdd5974e25f5a4fbe0c5d632`](https://github.com/arunkumar0398/api-drift-night-watch/commit/be501c1a4d9934c3fdd5974e25f5a4fbe0c5d632) — **PASSED** CI & SonarQube Cloud in [run `50960484539`](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50960484539) (`81/81` tests). Post-qualification Tirion development (`feature/tirion-review-resolution`) is verified separately on its own PR.
 - **Continuous qualification vs. separate recovery proof:** `continuous-20261221-133210` (6h 30m 7.2s, uninterrupted) is kept strictly separate from the earlier [`SIGKILL` recovery fixture](evidence/live-worker-recovery.json), the [6-cycle pilot](evidence/rotating-model-selection.json), and historical segmented/incomplete runs.
 - **Independent review observations:** all three minor observations (final post-shutdown `modelHealthy: false` sample, single unattributed `investigator` retry in private `runner.log`, and two `1 ms` timer rounding deltas on cycles 21 & 22) are documented transparently in [`REVIEW-OBSERVATIONS.md`](evidence/continuous/continuous-20261221-133210/REVIEW-OBSERVATIONS.md).
 
@@ -200,6 +200,21 @@ In accordance with the Night Shift Hackathon FAQ ("Can I use other AI coding too
 - **ChatGPT & Codex (AI planning and review assistants):** Assisted with architecture planning, implementation guidance, repository assessment, independent evidence review, testing recommendations, and submission preparation.
 - **SonarQube Cloud:** Enforced automated CI quality gates (`.github/workflows/quality.yml`, `sonar-project.properties`) on frozen `main` and PR #1.
 
+- **Development provenance:** See [`docs/tirion-development.md`](docs/tirion-development.md) for authentic post-qualification Tirion development sessions (`11B`, `11C`, `11D`), local hardening fixes, and tool role separation.
+
+---
+
+## Human-Review Resolution & Replay CLI
+
+After an overnight shift, use the offline CLI (`scripts/resolve-review.mjs`) to inspect, explicitly approve or reject, and deterministically replay recorded review items using trusted application contracts (stored per-shift under an isolated output directory with exclusive file creation):
+
+```sh
+node scripts/resolve-review.mjs list --out-dir /tmp/nw-resolutions
+node scripts/resolve-review.mjs approve review-2 --mapping='{"amount":"total"}' --resolvedBy=alice --out-dir /tmp/nw-resolutions
+node scripts/resolve-review.mjs replay review-2 --out-dir /tmp/nw-resolutions
+node scripts/resolve-review.mjs reject review-1 --reason='Upstream HTTP 503 outage' --resolvedBy=alice --out-dir /tmp/nw-resolutions
+```
+
 ---
 
 ## Limitations and Future Improvements
@@ -208,5 +223,5 @@ In accordance with the Night Shift Hackathon FAQ ("Can I use other AI coding too
 - **Constrained migrations:** supports a flat-object JSON Schema subset (`rename`, `number`, `unwrap`) — does not perform arbitrary source-code repair or open GitHub PRs.
 - **Scheduled polling:** of the 6h 30m 7s total runtime, `1h 27m 47s` was active processing and `5h 2m 14s` was clean 5-minute scheduled waiting between probes.
 - **Retry log attribution:** `src/shift-observer.mjs` logs retries without a timestamp or scenario name, so the single observed retry cannot be tied to a specific cycle retroactively (future improvement: include cycle ID and timestamp).
-- **Dashboard & live SonarQube:** `submission-prep` needs a PR/merge CI run for its own SonarQube gate once approved.
+- **Dashboard & feature CI:** The merged `main` dashboard commit (`be501c1`) passed SonarQube Cloud in run [`50960484539`](https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50960484539). The post-qualification `feature/tirion-review-resolution` CLI branch is not part of the historical overnight execution and is verified independently via PR checks.
 - **License:** MIT ([`LICENSE`](LICENSE)).

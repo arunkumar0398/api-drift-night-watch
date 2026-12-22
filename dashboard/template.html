@@ -1005,8 +1005,8 @@ if (qg && qg.historical) {
   const qbody = h('tbody');
   for (const entry of [qg.historical, qg.frozen, qg.final].filter(Boolean)) {
     const tr = h('tr');
-    const badgeCls = entry.status === 'passed-historical' ? 'info' : (entry.status === 'passed' ? 'ok' : 'warn');
-    const statusLabel = entry.status === 'passed-historical' ? 'Historical Pass' : (entry.status === 'passed' ? 'Frozen CI Pass' : (entry.status === 'unavailable' ? 'Unavailable' : 'Pending PR Gate'));
+    const badgeCls = entry.status === 'passed-historical' ? 'info' : ((entry.status === 'passed' || entry.status === 'passed-main') ? 'ok' : 'warn');
+    const statusLabel = entry.status === 'passed-historical' ? 'Historical Pass' : (entry.status === 'passed-main' ? 'Main CI Pass' : (entry.status === 'passed' ? 'Frozen CI Pass' : (entry.status === 'unavailable' ? 'Unavailable' : 'Pending PR Gate')));
     const tdStatus = h('td'); tdStatus.append(h('span', statusLabel, 'badge ' + badgeCls));
     const tdStage = h('td');
     tdStage.append(h('strong', entry.label), h('div', entry.note || '', 'muted'));

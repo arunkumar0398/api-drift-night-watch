@@ -339,12 +339,12 @@ export function buildDashboardReport({
         note: 'Tests and SonarQube Cloud quality gate workflow PASSED (run 50741807016, 1m 4s).'
       },
       final: {
-        label: 'Final Submission Commit',
-        status: 'pending',
-        commit: null,
-        coveragePct: null,
-        ciRunUrl: null,
-        note: 'Overnight qualification verified. Final submission candidate awaiting its independent CI and SonarQube quality gate.'
+        label: 'Merged Main Evidence Commit (PR #1)',
+        status: 'passed-main',
+        commit: 'be501c1a4d9934c3fdd5974e25f5a4fbe0c5d632',
+        coveragePct: 91.1,
+        ciRunUrl: 'https://github.com/arunkumar0398/api-drift-night-watch/actions/runs/50960484539',
+        note: 'PR #1 merged to main. 81/81 tests and SonarQube Cloud quality gate PASSED (run 50960484539; 91.1% new-code coverage). Post-qualification feature branch is gated separately.'
       },
       sonarUrl: 'https://sonarcloud.io/project/overview?id=arunkumar0398_api-drift-night-watch'
     }

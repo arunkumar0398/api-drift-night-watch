@@ -172,14 +172,16 @@ test('all relative markdown links in README.md resolve on disk', () => {
   assert.deepEqual(broken, [], `broken README links: ${broken.join(', ')}`);
 });
 
-test('quality gate distinguishes frozen passed CI from pending final submission commit', () => {
+test('quality gate distinguishes frozen qualification CI from merged main evidence commit', () => {
   const { report } = loadEmbeddedReport();
   const qg = report.qualityGate;
   assert.ok(qg.frozen, 'frozen quality gate entry required');
   assert.equal(qg.frozen.status, 'passed');
   assert.equal(qg.frozen.ciRunUrl.includes('50741807016'), true);
   assert.ok(qg.final, 'final quality gate entry required');
-  assert.notEqual(qg.final.status, 'passed', 'unpushed submission-prep candidate must not claim passed SonarQube');
+  assert.equal(qg.final.status, 'passed-main');
+  assert.equal(qg.final.commit, 'be501c1a4d9934c3fdd5974e25f5a4fbe0c5d632');
+  assert.equal(qg.final.ciRunUrl.includes('50960484539'), true);
 });
 
 test('public progress-snapshots-inventory.txt does not expose private GCS bucket URI', () => {
