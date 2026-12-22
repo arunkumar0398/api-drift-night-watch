@@ -688,14 +688,13 @@ export async function validateEvidencePath(targetPath, options = {}) {
     const entries = [];
     const missingFiles = [];
     for (const line of sumsText.split('\n')) {
-      const trimmed = line.trim();
-      if (!trimmed) continue;
-      const match = trimmed.match(/^([a-f0-9]{64})\s+(.+)$/);
-      if (!match) {
-        entries.push({ expected: trimmed, file: '(malformed line)', actual: null, ok: false });
+      const parsed = parseSha256ManifestLine(line);
+      if (!parsed) continue;
+      if (!parsed.ok) {
+        entries.push({ expected: parsed.expected, file: parsed.file, actual: null, ok: false });
         continue;
       }
-      const [, expected, file] = match;
+      const { expected, file } = parsed;
       const filePath = join(abs, file);
       if (!existsSync(filePath)) {
         missingFiles.push(file);
@@ -738,4 +737,21 @@ export async function validateEvidencePath(targetPath, options = {}) {
     presentFiles,
     secretFindings
   }, options);
+}
+
+export function parseSha256ManifestLine(line) {
+  const trimmed = String(line ?? '').trim();
+  if (!trimmed) return null;
+  if (trimmed.length < 66) return { ok: false, expected: trimmed, file: '(malformed line)' };
+  const expected = trimmed.slice(0, 64);
+  for (let i = 0; i < 64; i++) {
+    const c = expected.charCodeAt(i);
+    const isHex = (c >= 48 && c <= 57) || (c >= 97 && c <= 102);
+    if (!isHex) return { ok: false, expected: trimmed, file: '(malformed line)' };
+  }
+  const sep = trimmed[64];
+  if (sep !== ' ' && sep !== '\t') return { ok: false, expected: trimmed, file: '(malformed line)' };
+  const file = trimmed.slice(65).trimStart();
+  if (!file) return { ok: false, expected: trimmed, file: '(malformed line)' };
+  return { ok: true, expected, file };
 }

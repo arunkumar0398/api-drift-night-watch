@@ -1,0 +1,2 @@
+{"at":"2026-12-21T13:47:24.470Z","event":"start","commit":"e21f9a5852952557143a0569b92637567776eb1c","id":"continuous-20261221-133210","durationMs":23400000,"startedIst":"21/12/2026, 19:17:24 IST","pid":16396}
+{"at":"2026-12-21T20:17:31.716Z","event":"end","commit":"e21f9a5852952557143a0569b92637567776eb1c","id":"continuous-20261221-133210","started":"2026-12-21T13:47:24.378Z","ended":"2026-12-21T20:17:31.702Z","endedIst":"22/12/2026, 01:47:31 IST","elapsedMs":23407233,"valid":true,"stateSource":"shift-result.json","code":0,"signal":null}

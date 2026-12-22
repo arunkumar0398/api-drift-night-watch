@@ -1,5 +1,6 @@
 node_modules/
-runs/
+runs/*
+!runs/continuous-20261221-133210/
 .omega/
 .env
 *.tmp

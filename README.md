@@ -188,6 +188,20 @@ node scripts/recovery-demo.mjs
 
 ---
 
+## Development tools and project provenance
+
+In accordance with the Night Shift Hackathon FAQ ("Can I use other AI coding tools? Yes, but Tirion has to be the main tool you build with. List any other tools you used in your README"), the actual roles observed in this repository are disclosed honestly below:
+
+- **Tirion (`v0.5.0.983`, offline via `llama.cpp` `b13465` / `Qwen3-1.7B-Q4_K_M`):**
+  - **Runtime role (verified):** Selected `31 / 31` constrained JSON migration plans during the 6h 30m 7.2s continuous qualification (`evidence/continuous/continuous-20261221-133210/`), plus live pilot selections (`evidence/rotating-model-selection.json`) and recovery fixture proposals (`evidence/live-worker-recovery.json`).
+  - **Development-time role (UNVERIFIED from repo history):** Git commit messages and files committed to this repository do not contain verifiable Tirion CLI development transcripts or session exports proving that Tirion was the primary tool used to author the source code. Runtime usage is not presented as proof of development-time authorship.
+- **Omega (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory` `1.5.0`):** Orchestrated the separated Investigator and Verifier agent roles over loopback HTTP during all pilots, recovery proofs, and the 6h 30m continuous run.
+- **Antigravity (AI coding assistant):** Assisted with repository auditing, reliability hardening (`e21f9a5`), Google Cloud Batch deployment, evidence validation tooling, dashboard/visual QA, PR #1, and Checkpoint 9A/9B compliance hardening.
+- **ChatGPT & Codex (AI planning and review assistants):** Assisted with architecture planning, implementation guidance, repository assessment, independent evidence review, testing recommendations, and submission preparation.
+- **SonarQube Cloud:** Enforced automated CI quality gates (`.github/workflows/quality.yml`, `sonar-project.properties`) on frozen `main` and PR #1.
+
+---
+
 ## Limitations and Future Improvements
 
 - **Synthetic workloads:** monitored endpoints are synthetic loopback HTTP servers, not external production APIs.
