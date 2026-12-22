@@ -4,6 +4,10 @@
 
 Upstream HTTP APIs drift silently — a numeric field arrives as a string (`"37.25"`), a key is renamed (`total` → `amount`), or a payload gets wrapped in `{ "data": ... }`. Letting an unconstrained LLM rewrite production code overnight is unsafe. API Drift Night Watch runs a bounded, auditable overnight loop that detects drift, selects only explicitly permitted JSON transformations, independently verifies every repair over loopback HTTP, and escalates ambiguous or failing services for human review.
 
+**Live Dashboard:** [https://arunkumar0398.github.io/api-drift-night-watch/](https://arunkumar0398.github.io/api-drift-night-watch/)
+
+**Quick Links:** [Qualification Evidence](evidence/continuous/continuous-20261221-133210/) · [Official `runs/` Log](runs/continuous-20261221-133210/) · [Morning Report](evidence/continuous/continuous-20261221-133210/morning-report.md) · [`SIGKILL` Recovery Proof](evidence/live-worker-recovery.json) · [Tirion Development Provenance](docs/tirion-development.md) · [Reviewer CLI](scripts/resolve-review.mjs) · [SonarQube Cloud](https://sonarcloud.io/project/overview?id=arunkumar0398_api-drift-night-watch) · [GitHub Actions](https://github.com/arunkumar0398/api-drift-night-watch/actions)
+
 ---
 
 ## Verified Overnight Execution Results

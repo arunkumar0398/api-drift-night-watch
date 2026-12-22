@@ -36,8 +36,15 @@ jobs:
         run: node scripts/build-morning-report.mjs
       - name: Stage static site artifact
         run: |
-          mkdir -p _site
-          cp dashboard/index.html _site/index.html
+          mkdir -p _site/dashboard _site/evidence/continuous
+          cp dashboard/index.html _site/dashboard/index.html
+          cp -r dashboard/screenshots _site/dashboard/screenshots
+          cp -r evidence/continuous/continuous-20261221-133210 _site/evidence/continuous/
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=dashboard/index.html"><title>API Drift Night Watch</title></head>
+          <body><p>Redirecting to <a href="dashboard/index.html">API Drift Night Watch Morning Report Dashboard</a>…</p></body></html>
+          EOF
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
