@@ -28,7 +28,8 @@ test('dashboard report separates historical, frozen, and final SonarQube states 
   assert.equal(report.datasets.legacyShift.isContinuousSingleRun, false);
   assert.equal(report.qualityGate.historical.status, 'passed-historical');
   assert.equal(report.qualityGate.frozen.coveragePct, null);
-  assert.equal(report.qualityGate.final.status, 'pending');
+  assert.equal(report.qualityGate.final.status, 'passed-main');
+  assert.equal(report.qualityGate.final.commit, 'be501c1a4d9934c3fdd5974e25f5a4fbe0c5d632');
 });
 test('dashboard report handles completed continuous run bundle', () => {
   const report = buildDashboardReport({
